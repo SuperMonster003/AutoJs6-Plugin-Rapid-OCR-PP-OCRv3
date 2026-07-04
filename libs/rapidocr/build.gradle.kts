@@ -14,7 +14,7 @@ plugins {
 }
 
 ext {
-    set("projectName", "Rapid OCR (PP-OCRv3)")
+    set("projectName", "Rapid OCR (PP-OCRv3 Mobile)")
 }
 
 val versionMap = mapOf(
