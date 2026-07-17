@@ -1,0 +1,26 @@
+{
+  "changelog_label_hint": "提示",
+  "changelog_label_feature": "新增",
+  "changelog_label_fix": "修复",
+  "changelog_label_improvement": "优化",
+  "changelog_label_dependency": "依赖",
+  "$data": {
+    "v1.0.0": {
+      "released_date": "2026/07/17",
+      "feature": [
+        "Rapid OCR (PP-OCRv3 Mobile) 插件服务, 插件 ID 为 `rapid-ocr-pp-ocrv3`, 引擎为 `rapid-ocr`, 变体为 `pp-ocrv3`",
+        "支持通过共享 OCR AIDL action `org.autojs.plugin.PADDLE_OCR` 发现并调用插件",
+        "支持 `ocr.rapid.recognizeText(image)` 文本识别和 `ocr.rapid.detect(image)` 文本检测, 覆盖截图, 本地图像文件和原始 ARGB_8888 图像输入",
+        "文本检测结果包含识别文本, 置信度和边界框信息",
+        "内置来自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基于 ONNX Runtime 1.14.0 和 OpenCV Mobile 4.5.3 运行",
+        "插件信息, 使用说明, README 与 CHANGELOG 的多语言资源: 西班牙语/法语/俄语/阿拉伯语/日语/韩语/英语/简体中文/香港繁体/台湾繁体"
+      ],
+      "improvement": [
+        "支持按 ABI 构建 APK, 包括 `arm64-v8a`/`armeabi-v7a`/`x86_64` 以及 `universal` 通用包",
+        "插件运行时信息上报支持的 ABI 列表, 便于宿主识别可用变体",
+        "发布 APK 文件名包含项目名, 版本号和 ABI 变体",
+        "提供附加任务, 将发布 APK 复制到独立目录并为文件名追加 CRC32 摘要"
+      ]
+    }
+  }
+}

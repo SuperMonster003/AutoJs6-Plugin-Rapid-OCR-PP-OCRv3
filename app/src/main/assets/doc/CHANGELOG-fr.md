@@ -1,0 +1,14 @@
+# v1.0.0
+
+###### 2026/07/17
+
+* `Ajout` Service de plugin Rapid OCR (PP-OCRv3 Mobile), avec ID de plugin `rapid-ocr-pp-ocrv3`, moteur `rapid-ocr` et variante `pp-ocrv3`
+* `Ajout` Prise en charge de la découverte et de l'appel du plugin via l'action AIDL OCR partagée `org.autojs.plugin.PADDLE_OCR`
+* `Ajout` Prise en charge de la reconnaissance de texte `ocr.rapid.recognizeText(image)` et de la détection de texte `ocr.rapid.detect(image)` pour les captures d'écran, les fichiers image locaux et les entrées image brutes ARGB_8888
+* `Ajout` Les résultats de détection incluent le texte reconnu, les scores de confiance et les cadres englobants
+* `Ajout` Intègre des modèles ONNX CPU PP-OCRv3 Mobile provenant de RapidOcrOnnx 1.2.2, exécutés avec ONNX Runtime 1.14.0 et OpenCV Mobile 4.5.3
+* `Ajout` Ressources multilingues pour les informations du plugin, les instructions, README et CHANGELOG: espagnol/français/russe/arabe/japonais/coréen/anglais/chinois simplifié/chinois traditionnel de Hong Kong/chinois traditionnel de Taïwan
+* `Amélioration` Prise en charge des builds APK par ABI, y compris `arm64-v8a`/`armeabi-v7a`/`x86_64` et un paquet `universal`
+* `Amélioration` Déclaration des variantes ABI prises en charge dans les informations d'exécution du plugin
+* `Amélioration` Les noms de fichiers APK de publication incluent le nom du projet, le numéro de version et la variante ABI
+* `Amélioration` Ajout d'une tâche qui copie les APK de publication dans un répertoire distinct et ajoute un résumé CRC32 à chaque nom de fichier

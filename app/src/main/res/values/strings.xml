@@ -1,4 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Rapid OCR (PP-OCRv3 Mobile)</string>
-    <string name="plugin_description">Rapid OCR (PP-OCRv3 Mobile) plugin for AutoJs6.</string>
+    <string name="plugin_description">Local OCR plugin powered by Rapid OCR and PP-OCRv3 Mobile</string>
 </resources>

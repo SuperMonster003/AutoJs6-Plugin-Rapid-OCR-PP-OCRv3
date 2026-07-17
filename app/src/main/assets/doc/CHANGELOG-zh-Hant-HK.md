@@ -1,0 +1,14 @@
+# v1.0.0
+
+###### 2026/07/17
+
+* `新增` Rapid OCR (PP-OCRv3 Mobile) 插件服務, 插件 ID 為 `rapid-ocr-pp-ocrv3`, 引擎為 `rapid-ocr`, 變體為 `pp-ocrv3`
+* `新增` 支援通過共享 OCR AIDL action `org.autojs.plugin.PADDLE_OCR` 發現並調用插件
+* `新增` 支援 `ocr.rapid.recognizeText(image)` 文本識別和 `ocr.rapid.detect(image)` 文本檢測, 覆蓋截圖, 本地圖像文件和原始 ARGB_8888 圖像輸入
+* `新增` 文本檢測結果包含識別文本, 置信度和邊界框信息
+* `新增` 內置來自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基於 ONNX Runtime 1.14.0 和 OpenCV Mobile 4.5.3 運行
+* `新增` 插件信息, 使用說明, README 與 CHANGELOG 的多語言資源: 西班牙語/法語/俄語/阿拉伯語/日語/韓語/英語/簡體中文/香港繁體/台灣繁體
+* `優化` 支援按 ABI 構建 APK, 包括 `arm64-v8a`/`armeabi-v7a`/`x86_64` 以及 `universal` 通用包
+* `優化` 插件運行時信息上報支援的 ABI 列表, 便於宿主識別可用變體
+* `優化` 發布 APK 文件名包含項目名, 版本號和 ABI 變體
+* `優化` 提供附加任務, 將發布 APK 複製到獨立目錄並為文件名追加 CRC32 摘要

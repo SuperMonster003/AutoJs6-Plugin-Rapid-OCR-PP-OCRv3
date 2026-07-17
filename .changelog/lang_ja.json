@@ -1,0 +1,26 @@
+{
+  "changelog_label_hint": "注意",
+  "changelog_label_feature": "追加",
+  "changelog_label_fix": "修正",
+  "changelog_label_improvement": "改善",
+  "changelog_label_dependency": "依存関係",
+  "$data": {
+    "v1.0.0": {
+      "released_date": "2026/07/17",
+      "feature": [
+        "Rapid OCR (PP-OCRv3 Mobile) プラグインサービス, プラグイン ID `rapid-ocr-pp-ocrv3`, エンジン `rapid-ocr`, バリアント `pp-ocrv3`",
+        "共有 OCR AIDL action `org.autojs.plugin.PADDLE_OCR` によるプラグインの検出と呼び出しをサポート",
+        "スクリーンショット, ローカル画像ファイル, RAW ARGB_8888 画像入力に対する `ocr.rapid.recognizeText(image)` テキスト認識と `ocr.rapid.detect(image)` テキスト検出をサポート",
+        "テキスト検出結果には認識テキスト, 信頼度スコア, 境界ボックスが含まれる",
+        "RapidOcrOnnx 1.2.2 の PP-OCRv3 Mobile ONNX CPU モデルを同梱し, ONNX Runtime 1.14.0 と OpenCV Mobile 4.5.3 で実行",
+        "プラグイン情報, 使用手順, README, CHANGELOG の多言語リソース: スペイン語/フランス語/ロシア語/アラビア語/日本語/韓国語/英語/簡体中国語/香港繁体中国語/台湾繁体中国語"
+      ],
+      "improvement": [
+        "`arm64-v8a`/`armeabi-v7a`/`x86_64` と `universal` パッケージを含む ABI 別 APK ビルドをサポート",
+        "プラグイン実行時情報でサポートされる ABI リストを報告",
+        "リリース APK ファイル名にプロジェクト名, バージョン番号, ABI バリアントを含める",
+        "リリース APK を別のディレクトリへコピーし, 各ファイル名に CRC32 ダイジェストを追加するタスクを提供"
+      ]
+    }
+  }
+}

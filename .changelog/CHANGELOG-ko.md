@@ -1,0 +1,20 @@
+******
+
+### 릴리스 기록
+
+******
+
+# v1.0.0
+
+###### 2026/07/17
+
+* `추가` Rapid OCR (PP-OCRv3 Mobile) 플러그인 서비스, 플러그인 ID `rapid-ocr-pp-ocrv3`, 엔진 `rapid-ocr`, 변형 `pp-ocrv3`
+* `추가` 공유 OCR AIDL action `org.autojs.plugin.PADDLE_OCR`를 통한 플러그인 발견 및 호출 지원
+* `추가` 화면 캡처, 로컬 이미지 파일, 원시 ARGB_8888 이미지 입력에 대해 `ocr.rapid.recognizeText(image)` 텍스트 인식과 `ocr.rapid.detect(image)` 텍스트 감지 지원
+* `추가` 텍스트 감지 결과에는 인식된 텍스트, 신뢰도 점수, 경계 상자가 포함됨
+* `추가` RapidOcrOnnx 1.2.2의 PP-OCRv3 Mobile ONNX CPU 모델을 포함하고, ONNX Runtime 1.14.0 및 OpenCV Mobile 4.5.3으로 실행
+* `추가` 플러그인 정보, 사용 설명, README, CHANGELOG의 다국어 리소스: 스페인어/프랑스어/러시아어/아랍어/일본어/한국어/영어/중국어 간체/홍콩 번체 중국어/대만 번체 중국어
+* `개선` `arm64-v8a`/`armeabi-v7a`/`x86_64` 및 `universal` 패키지를 포함한 ABI별 APK 빌드 지원
+* `개선` 플러그인 런타임 정보에서 지원되는 ABI 목록 보고
+* `개선` 릴리스 APK 파일 이름에 프로젝트 이름, 버전 번호, ABI 변형 포함
+* `개선` 릴리스 APK를 별도 디렉터리로 복사하고 각 파일 이름에 CRC32 다이제스트를 추가하는 작업 제공

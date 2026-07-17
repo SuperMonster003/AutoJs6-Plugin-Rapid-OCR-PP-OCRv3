@@ -5,7 +5,8 @@
 
     <application
         android:label="@string/app_name"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:supportsRtl="true">
 
         <meta-data
             android:name="org.autojs.plugin.WAKE_ACTIVITY"
@@ -13,7 +14,7 @@
 
         <meta-data
             android:name="org.autojs.plugin.info.AUTHOR"
-            android:value="SuperMonster003" />
+            android:value="@string/plugin_author" />
 
         <activity
             android:name=".WakeActivity"
