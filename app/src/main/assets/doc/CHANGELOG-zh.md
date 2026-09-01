@@ -1,6 +1,12 @@
+******
+
+### 发行历史
+
+******
+
 # v1.0.0
 
-###### 2026/07/17
+###### 2026/09/01
 
 * `新增` Rapid OCR (PP-OCRv3 Mobile) 插件服务, 插件 ID 为 `rapid-ocr-pp-ocrv3`, 引擎为 `rapid-ocr`, 变体为 `pp-ocrv3`
 * `新增` 支持通过共享 OCR AIDL action `org.autojs.plugin.PADDLE_OCR` 发现并调用插件
@@ -12,3 +18,4 @@
 * `优化` 插件运行时信息上报支持的 ABI 列表, 便于宿主识别可用变体
 * `优化` 发布 APK 文件名包含项目名, 版本号和 ABI 变体
 * `优化` 提供附加任务, 将发布 APK 复制到独立目录并为文件名追加 CRC32 摘要
+* `优化` 统一 README 版式与 Gradle 平台版本管理方式

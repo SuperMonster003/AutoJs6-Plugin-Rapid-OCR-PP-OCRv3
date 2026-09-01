@@ -1,6 +1,12 @@
+******
+
+### Historial de versiones
+
+******
+
 # v1.0.0
 
-###### 2026/07/17
+###### 2026/09/01
 
 * `Nuevo` Servicio de complemento Rapid OCR (PP-OCRv3 Mobile), con ID de complemento `rapid-ocr-pp-ocrv3`, motor `rapid-ocr` y variante `pp-ocrv3`
 * `Nuevo` Soporte para descubrir e invocar el complemento mediante la acción AIDL OCR compartida `org.autojs.plugin.PADDLE_OCR`
@@ -12,3 +18,4 @@
 * `Mejora` Informe de las variantes ABI compatibles en la información de ejecución del complemento
 * `Mejora` Los nombres de archivo APK de publicación incluyen nombre del proyecto, número de versión y variante ABI
 * `Mejora` Tarea adicional que copia los APK de publicación en un directorio separado y agrega un resumen CRC32 a cada nombre de archivo
+* `Mejora` Unificar el diseño del README y la gestión de versiones de la plataforma Gradle

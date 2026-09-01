@@ -6,7 +6,7 @@
   "changelog_label_dependency": "의존성",
   "$data": {
     "v1.0.0": {
-      "released_date": "2026/07/17",
+      "released_date": "2026/09/01",
       "feature": [
         "Rapid OCR (PP-OCRv3 Mobile) 플러그인 서비스, 플러그인 ID `rapid-ocr-pp-ocrv3`, 엔진 `rapid-ocr`, 변형 `pp-ocrv3`",
         "공유 OCR AIDL action `org.autojs.plugin.PADDLE_OCR`를 통한 플러그인 발견 및 호출 지원",
@@ -19,7 +19,8 @@
         "`arm64-v8a`/`armeabi-v7a`/`x86_64` 및 `universal` 패키지를 포함한 ABI별 APK 빌드 지원",
         "플러그인 런타임 정보에서 지원되는 ABI 목록 보고",
         "릴리스 APK 파일 이름에 프로젝트 이름, 버전 번호, ABI 변형 포함",
-        "릴리스 APK를 별도 디렉터리로 복사하고 각 파일 이름에 CRC32 다이제스트를 추가하는 작업 제공"
+        "릴리스 APK를 별도 디렉터리로 복사하고 각 파일 이름에 CRC32 다이제스트를 추가하는 작업 제공",
+        "README 레이아웃과 Gradle 플랫폼 버전 관리 방식을 통일"
       ]
     }
   }

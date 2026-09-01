@@ -1,6 +1,12 @@
+******
+
+### Release History
+
+******
+
 # v1.0.0
 
-###### 2026/07/17
+###### 2026/09/01
 
 * `Feature` Rapid OCR (PP-OCRv3 Mobile) plugin service, with plugin ID `rapid-ocr-pp-ocrv3`, engine `rapid-ocr`, and variant `pp-ocrv3`
 * `Feature` Support discovering and invoking the plugin through the shared OCR AIDL action `org.autojs.plugin.PADDLE_OCR`
@@ -12,3 +18,4 @@
 * `Improvement` Report supported ABI variants in plugin runtime information
 * `Improvement` Release APK filenames include project name, version number, and ABI variant
 * `Improvement` Provide an additional task that copies release APKs to a separate directory and appends a CRC32 digest to each filename
+* `Improvement` Standardize the README layout and Gradle platform version management

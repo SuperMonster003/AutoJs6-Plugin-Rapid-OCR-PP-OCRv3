@@ -1,6 +1,12 @@
+******
+
+### 發行歷史
+
+******
+
 # v1.0.0
 
-###### 2026/07/17
+###### 2026/09/01
 
 * `新增` Rapid OCR (PP-OCRv3 Mobile) 外掛服務, 外掛 ID 為 `rapid-ocr-pp-ocrv3`, 引擎為 `rapid-ocr`, 變體為 `pp-ocrv3`
 * `新增` 支援透過共用 OCR AIDL action `org.autojs.plugin.PADDLE_OCR` 發現並呼叫外掛
@@ -12,3 +18,4 @@
 * `最佳化` 外掛執行階段資訊回報支援的 ABI 清單, 便於宿主識別可用變體
 * `最佳化` 發行 APK 檔名包含專案名, 版本號和 ABI 變體
 * `最佳化` 提供附加工作, 將發行 APK 複製到獨立目錄並為檔名追加 CRC32 摘要
+* `最佳化` 統一 README 版式與 Gradle 平台版本管理方式

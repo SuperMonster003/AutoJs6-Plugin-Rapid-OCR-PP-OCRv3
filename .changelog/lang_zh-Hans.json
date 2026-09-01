@@ -6,7 +6,7 @@
   "changelog_label_dependency": "依赖",
   "$data": {
     "v1.0.0": {
-      "released_date": "2026/07/17",
+      "released_date": "2026/09/01",
       "feature": [
         "Rapid OCR (PP-OCRv3 Mobile) 插件服务, 插件 ID 为 `rapid-ocr-pp-ocrv3`, 引擎为 `rapid-ocr`, 变体为 `pp-ocrv3`",
         "支持通过共享 OCR AIDL action `org.autojs.plugin.PADDLE_OCR` 发现并调用插件",
@@ -19,7 +19,8 @@
         "支持按 ABI 构建 APK, 包括 `arm64-v8a`/`armeabi-v7a`/`x86_64` 以及 `universal` 通用包",
         "插件运行时信息上报支持的 ABI 列表, 便于宿主识别可用变体",
         "发布 APK 文件名包含项目名, 版本号和 ABI 变体",
-        "提供附加任务, 将发布 APK 复制到独立目录并为文件名追加 CRC32 摘要"
+        "提供附加任务, 将发布 APK 复制到独立目录并为文件名追加 CRC32 摘要",
+        "统一 README 版式与 Gradle 平台版本管理方式"
       ]
     }
   }

@@ -6,7 +6,7 @@
   "changelog_label_dependency": "Dependency",
   "$data": {
     "v1.0.0": {
-      "released_date": "2026/07/17",
+      "released_date": "2026/09/01",
       "feature": [
         "Rapid OCR (PP-OCRv3 Mobile) plugin service, with plugin ID `rapid-ocr-pp-ocrv3`, engine `rapid-ocr`, and variant `pp-ocrv3`",
         "Support discovering and invoking the plugin through the shared OCR AIDL action `org.autojs.plugin.PADDLE_OCR`",
@@ -19,7 +19,8 @@
         "Support ABI-specific APK builds, including `arm64-v8a`/`armeabi-v7a`/`x86_64` and a `universal` package",
         "Report supported ABI variants in plugin runtime information",
         "Release APK filenames include project name, version number, and ABI variant",
-        "Provide an additional task that copies release APKs to a separate directory and appends a CRC32 digest to each filename"
+        "Provide an additional task that copies release APKs to a separate directory and appends a CRC32 digest to each filename",
+        "Standardize the README layout and Gradle platform version management"
       ]
     }
   }
