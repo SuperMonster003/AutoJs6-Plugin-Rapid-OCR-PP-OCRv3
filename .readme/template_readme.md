@@ -143,3 +143,6 @@ app/src/main/res/raw-*/plugin_instruction.md
 - {{ text_link_rapid_ocr }}: {{ rapid_ocr_url }}
 - {{ text_link_rapid_ocr_onnx }}: {{ rapid_ocr_onnx_url }}
 - {{ text_link_opencv_mobile }}: {{ opencv_mobile_url }}
+
+
+[16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/blob/master/docs/16kb.md)

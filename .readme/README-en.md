@@ -110,6 +110,15 @@ ocr.rapid()
 
 ******
 
+# v1.0.1
+
+###### 2026/09/11
+
+* `Fix` A crash when Paddle OCR and Rapid OCR are used sequentially in the same packaged app
+* `Improvement` Build verification of 16 KB page alignment for 64-bit native libraries, including manifest contract checks and JSON reports
+* `Dependency` Upgraded ONNX Runtime (com.microsoft.onnxruntime:onnxruntime-android) version 1.14.0 -> 1.21.1
+* `Dependency` Upgraded OpenCV version from 4.5.3 -> 4.8.0
+
 # v1.0.0
 
 ###### 2026/09/01
@@ -175,3 +184,6 @@ app/src/main/res/raw-*/plugin_instruction.md
 - Rapid OCR official project: https://github.com/RapidAI/RapidOCR
 - RapidOcrOnnx official project: https://github.com/RapidAI/RapidOcrOnnx
 - OpenCV Mobile project: https://github.com/nihui/opencv-mobile
+
+
+[16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/blob/master/docs/16kb.md)

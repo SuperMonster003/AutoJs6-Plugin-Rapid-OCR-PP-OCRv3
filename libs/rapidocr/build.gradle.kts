@@ -24,16 +24,12 @@ val versionMap = mapOf(
     "TARGET_SDK" to props["TARGET_SDK"].toInt(),
     "NDK" to props["RAPID_OCR/NDK"],
     "CMAKE" to props["RAPID_OCR/CMAKE"],
-    "OPENCV_MOBILE" to props["RAPID_OCR/OPENCV_MOBILE"],
-    "OPENCV_MOBILE_LABEL" to props["RAPID_OCR/OPENCV_MOBILE_LABEL"],
     "ONNX" to props["RAPID_OCR/ONNX"],
     "ONNX_RUNTIME" to props["RAPID_OCR/ONNX_RUNTIME"],
 )
 
 val nameMap = mapOf(
     "PROJECT" to extensions.extraProperties["projectName"] as String,
-    "OPENCV_MOBILE" to "OpenCV Mobile",
-    "OPENCV_MOBILE_LABEL" to "OpenCV Mobile Label",
     "ONNX" to "Onnx",
     "ONNX_RUNTIME" to "Onnx Runtime",
     "NDK" to "NDK",
@@ -43,39 +39,56 @@ val nameMap = mapOf(
 val libsToDeploy = listOf(
     utils.newLibDeployer(
         project,
-        nameMap["OPENCV_MOBILE"] as String,
-        "https://github.com/nihui/opencv-mobile/releases/download/v${versionMap["OPENCV_MOBILE_LABEL"]}/opencv-mobile-${versionMap["OPENCV_MOBILE"]}-android.zip",
-    ).apply {
-        setSourceDir("/opencv-mobile-${versionMap["OPENCV_MOBILE"]}-android/sdk/native/")
-        setDestDir("/src/sdk/native/")
-    },
-    utils.newLibDeployer(
-        project,
         nameMap["ONNX"] as String,
         "https://github.com/RapidAI/RapidOcrOnnx/releases/download/${versionMap["ONNX"]}/Project_RapidOcrOnnx-${versionMap["ONNX"]}.7z",
     ).apply {
         setSourceDir("/Project_RapidOcrOnnx-${versionMap["ONNX"]}/models/")
         setDestDir("/src/main/assets/models/")
     },
-    utils.newLibDeployer(
-        project,
-        nameMap["ONNX_RUNTIME"] as String,
-        "https://github.com/RapidAI/OnnxruntimeBuilder/releases/download/${versionMap["ONNX_RUNTIME"]}/onnxruntime-${versionMap["ONNX_RUNTIME"]}-android-shared.7z",
-    ).apply {
-        setSourceDir("/onnxruntime-shared/")
-        setDestDir("/src/main/onnxruntime-shared/")
-    },
 )
 
 utils.configureLibraryLifecycleHooks(
     project,
     nameMap["PROJECT"] as String,
-    listOf("OPENCV_MOBILE", "OPENCV_MOBILE_LABEL", "ONNX", "ONNX_RUNTIME", "NDK", "CMAKE")
+    listOf("ONNX", "ONNX_RUNTIME", "NDK", "CMAKE")
         .map { "${nameMap[it] ?: it}: ${versionMap[it]}" },
     libsToDeploy,
     "isCleanupRapidOcr",
     listOf(".cxx"),
 )
+
+val onnxRuntimeNative by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+    isTransitive = false
+}
+dependencies {
+    onnxRuntimeNative("com.microsoft.onnxruntime:onnxruntime-android:${versionMap["ONNX_RUNTIME"]}@aar")
+}
+val onnxRuntimeNativeDirectory = layout.buildDirectory.dir("onnxruntime-native")
+val extractOnnxRuntimeNative by tasks.registering(Sync::class) {
+    from({ zipTree(onnxRuntimeNative.singleFile) }) {
+        include("headers/**", "jni/**/libonnxruntime.so")
+    }
+    into(onnxRuntimeNativeDirectory)
+}
+val openCvNative by configurations.creating {
+    isCanBeConsumed = false
+    isCanBeResolved = true
+    isTransitive = false
+}
+dependencies { openCvNative(files(rootProject.file("libs/opencv-native-4.8.0.aar"))) }
+val openCvNativeDirectory = layout.buildDirectory.dir("opencv-native")
+val extractOpenCvNative by tasks.registering(Sync::class) {
+    from({ zipTree(openCvNative.singleFile) }) { include("headers/**", "jni/**") }
+    into(openCvNativeDirectory)
+}
+
+tasks.configureEach {
+    if (name == "preBuild" || name.startsWith("configureCMake") || name.startsWith("buildCMake")) {
+        dependsOn(extractOnnxRuntimeNative, extractOpenCvNative)
+    }
+}
 
 android {
 
@@ -93,6 +106,8 @@ android {
 
         externalNativeBuild {
             cmake {
+                arguments += "-DOPENCV_NATIVE_DIR=${openCvNativeDirectory.get().asFile.invariantSeparatorsPath}"
+                arguments += "-DONNXRUNTIME_NATIVE_DIR=${onnxRuntimeNativeDirectory.get().asFile.invariantSeparatorsPath}"
                 abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64", "x86")
             }
         }
