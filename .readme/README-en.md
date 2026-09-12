@@ -110,6 +110,13 @@ ocr.rapid()
 
 ******
 
+# v1.0.3
+
+###### 2026/09/12
+
+* `Fix` Incorrect recognized text after plugin service recreation or repeated engine initialization caused by appending the OCR dictionary again
+* `Fix` Old ONNX sessions retained during reinitialization and races between initialization and recognition in the same process
+
 # v1.0.2
 
 ###### 2026/09/12
@@ -126,22 +133,6 @@ ocr.rapid()
 * `Improvement` Build verification of 16 KB page alignment for 64-bit native libraries, including manifest contract checks and JSON reports
 * `Dependency` Upgraded ONNX Runtime (com.microsoft.onnxruntime:onnxruntime-android) version 1.14.0 -> 1.21.1
 * `Dependency` Upgraded OpenCV version from 4.5.3 -> 4.8.0
-
-# v1.0.0
-
-###### 2026/09/01
-
-* `Feature` Rapid OCR (PP-OCRv3 Mobile) plugin service, with plugin ID `rapid-ocr-pp-ocrv3`, engine `rapid-ocr`, and variant `pp-ocrv3`
-* `Feature` Support discovering and invoking the plugin through the shared OCR AIDL action `org.autojs.plugin.PADDLE_OCR`
-* `Feature` Support `ocr.rapid.recognizeText(image)` text recognition and `ocr.rapid.detect(image)` text detection for screenshots, local image files, and raw ARGB_8888 image input
-* `Feature` Text detection results include recognized text, confidence scores, and bounding boxes
-* `Feature` Bundle PP-OCRv3 Mobile ONNX CPU models from RapidOcrOnnx 1.2.2 and run them with ONNX Runtime 1.14.0 and OpenCV Mobile 4.5.3
-* `Feature` Multilingual resources for plugin information, instructions, README, and CHANGELOG: Spanish/French/Russian/Arabic/Japanese/Korean/English/Simplified Chinese/Hong Kong Traditional Chinese/Taiwan Traditional Chinese
-* `Improvement` Support ABI-specific APK builds, including `arm64-v8a`/`armeabi-v7a`/`x86_64` and a `universal` package
-* `Improvement` Report supported ABI variants in plugin runtime information
-* `Improvement` Release APK filenames include project name, version number, and ABI variant
-* `Improvement` Provide an additional task that copies release APKs to a separate directory and appends a CRC32 digest to each filename
-* `Improvement` Standardize the README layout and Gradle platform version management
 
 ##### For more release history, see
 

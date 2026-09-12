@@ -110,6 +110,13 @@ ocr.rapid()
 
 ******
 
+# v1.0.3
+
+###### 2026/09/12
+
+* `修复` 插件服务重建或重复初始化引擎时, 字典重复追加导致识别文字偏移的问题
+* `修复` 重新初始化时遗留旧 ONNX Session 的问题, 并串行处理同一进程内的初始化与识别以避免状态竞争
+
 # v1.0.2
 
 ###### 2026/09/12
@@ -126,22 +133,6 @@ ocr.rapid()
 * `优化` 构建阶段校验 64 位原生库的 16 KB 页大小对齐, 检查 manifest 契约并输出 JSON 报告
 * `依赖` 升级 ONNX Runtime (com.microsoft.onnxruntime:onnxruntime-android) 版本 1.14.0 -> 1.21.1
 * `依赖` 升级 OpenCV 版本 4.5.3 -> 4.8.0
-
-# v1.0.0
-
-###### 2026/09/01
-
-* `新增` Rapid OCR (PP-OCRv3 Mobile) 插件服务, 插件 ID 为 `rapid-ocr-pp-ocrv3`, 引擎为 `rapid-ocr`, 变体为 `pp-ocrv3`
-* `新增` 支持通过共享 OCR AIDL action `org.autojs.plugin.PADDLE_OCR` 发现并调用插件
-* `新增` 支持 `ocr.rapid.recognizeText(image)` 文本识别和 `ocr.rapid.detect(image)` 文本检测, 覆盖截图, 本地图像文件和原始 ARGB_8888 图像输入
-* `新增` 文本检测结果包含识别文本, 置信度和边界框信息
-* `新增` 内置来自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基于 ONNX Runtime 1.14.0 和 OpenCV Mobile 4.5.3 运行
-* `新增` 插件信息, 使用说明, README 与 CHANGELOG 的多语言资源: 西班牙语/法语/俄语/阿拉伯语/日语/韩语/英语/简体中文/香港繁体/台湾繁体
-* `优化` 支持按 ABI 构建 APK, 包括 `arm64-v8a`/`armeabi-v7a`/`x86_64` 以及 `universal` 通用包
-* `优化` 插件运行时信息上报支持的 ABI 列表, 便于宿主识别可用变体
-* `优化` 发布 APK 文件名包含项目名, 版本号和 ABI 变体
-* `优化` 提供附加任务, 将发布 APK 复制到独立目录并为文件名追加 CRC32 摘要
-* `优化` 统一 README 版式与 Gradle 平台版本管理方式
 
 ##### 更多发行历史可参阅
 
