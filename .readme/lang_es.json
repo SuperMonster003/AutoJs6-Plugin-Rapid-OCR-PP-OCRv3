@@ -13,7 +13,9 @@
     "Admite capturas de pantalla, archivos de imagen locales y entrada de imagen ARGB_8888 sin procesar.",
     "Los resultados de detección incluyen texto reconocido, puntuaciones de confianza y cuadros delimitadores.",
     "La información del complemento, las instrucciones, README y CHANGELOG admiten español/francés/ruso/árabe/japonés/coreano/inglés/chino simplificado/chino tradicional de Hong Kong/chino tradicional de Taiwán.",
-    "Incluye modelos ONNX de CPU PP-OCRv3 Mobile de RapidOcrOnnx 1.2.2, ejecutados con ONNX Runtime 1.14.0 y OpenCV Mobile 4.5.3."
+    "Incluye modelos ONNX de CPU PP-OCRv3 Mobile de RapidOcrOnnx 1.2.2, ejecutados con ONNX Runtime 1.21.1 y OpenCV Mobile 4.8.0.",
+    "Las imágenes admiten hasta 16777216 píxeles; los búferes de imagen sin procesar se limitan a 64 MiB",
+    "La imagen codificada admite hasta 64 MiB mediante descriptores de archivo y tuberías"
   ],
   "h3_usage": "Uso",
   "p_usage_screenshot": "Reconocer el contenido de texto en una captura de pantalla",

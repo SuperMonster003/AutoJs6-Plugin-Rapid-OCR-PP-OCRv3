@@ -13,7 +13,9 @@
     "Prend en charge les captures d'écran, les fichiers image locaux et les entrées image brutes ARGB_8888.",
     "Les résultats de détection incluent le texte reconnu, les scores de confiance et les cadres englobants.",
     "Les informations du plugin, les instructions, le README et le CHANGELOG sont disponibles en espagnol/français/russe/arabe/japonais/coréen/anglais/chinois simplifié/chinois traditionnel de Hong Kong/chinois traditionnel de Taïwan.",
-    "Intègre des modèles ONNX CPU PP-OCRv3 Mobile provenant de RapidOcrOnnx 1.2.2, exécutés avec ONNX Runtime 1.14.0 et OpenCV Mobile 4.5.3."
+    "Intègre des modèles ONNX CPU PP-OCRv3 Mobile provenant de RapidOcrOnnx 1.2.2, exécutés avec ONNX Runtime 1.21.1 et OpenCV Mobile 4.8.0.",
+    "Les images peuvent contenir jusqu'à 16777216 pixels; les tampons bruts sont limités à 64 MiB",
+    "Les images encodées sont limitées à 64 MiB avec prise en charge des fichiers et des tubes"
   ],
   "h3_usage": "Utilisation",
   "p_usage_screenshot": "Reconnaître le contenu texte d'une capture d'écran",

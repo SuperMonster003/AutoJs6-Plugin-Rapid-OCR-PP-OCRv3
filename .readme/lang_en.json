@@ -13,7 +13,9 @@
     "Supports screenshots, local image files, and raw ARGB_8888 image input.",
     "Text detection results include recognized text, confidence scores, and bounding boxes.",
     "Plugin information, instructions, README, and CHANGELOG support Spanish/French/Russian/Arabic/Japanese/Korean/English/Simplified Chinese/Hong Kong Traditional Chinese/Taiwan Traditional Chinese.",
-    "Bundles PP-OCRv3 Mobile ONNX CPU models from RapidOcrOnnx 1.2.2 and runs them with ONNX Runtime 1.14.0 and OpenCV Mobile 4.5.3."
+    "Bundles PP-OCRv3 Mobile ONNX CPU models from RapidOcrOnnx 1.2.2 and runs them with ONNX Runtime 1.21.1 and OpenCV Mobile 4.8.0.",
+    "Images may contain at most 16777216 pixels; raw image buffers are limited to 64 MiB",
+    "Encoded image input is limited to 64 MiB and supports file descriptors and pipes"
   ],
   "h3_usage": "Usage",
   "p_usage_screenshot": "Recognize text content in a screenshot",
