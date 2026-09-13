@@ -55,7 +55,9 @@ AutoJs6 Rapid OCR (PP-OCRv3 Mobile) 外掛為 AutoJs6 提供基於 Rapid OCR 的
 - 支援螢幕截圖, 本機影像檔案和原始 ARGB_8888 影像輸入.
 - 文字偵測結果包含辨識文字, 信賴度和邊界框資訊.
 - 外掛資訊, 使用說明, README 與 CHANGELOG 均支援西班牙語/法語/俄語/阿拉伯語/日語/韓語/英語/簡體中文/香港繁體/台灣繁體.
-- 內建來自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基於 ONNX Runtime 1.14.0 和 OpenCV Mobile 4.5.3 執行.
+- 內建來自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基於 ONNX Runtime 1.21.1 和 OpenCV Mobile 4.8.0 執行.
+- 影像最多包含 16777216 個像素, 原始影像緩衝區上限為 64 MiB
+- 編碼影像最大為 64 MiB, 支援檔案描述元和管線傳輸
 
 ******
 
@@ -110,6 +112,16 @@ ocr.rapid()
 
 ******
 
+# v1.0.4
+
+###### 2026/09/13
+
+* `修復` 外掛中心顯示的版本與 ABI 資訊符合實際安裝的 APK
+* `修復` 編碼影像最大為 64 MiB, 支援檔案描述元和管線傳輸
+* `修復` 版本日期保持統一的英文格式
+* `最佳化` 發行下載檔案產生前驗證 APK 版本, 簽章與完整變體集合
+* `最佳化` 影像最多包含 16777216 個像素, 原始影像緩衝區上限為 64 MiB
+
 # v1.0.3
 
 ###### 2026/09/12
@@ -124,15 +136,6 @@ ocr.rapid()
 * `修復` 修復原生程式庫未打包 `libc++_shared.so` 的問題: CMake 現在明確使用 `c++_shared` STL, 由 AGP 隨 4 個 ABI 一併打包 NDK r28.2 的 libc++, 16 KB 分頁大小裝置上不再因缺少相依而無法載入 OCR 引擎
 * `修復` Rapid OCR 原生依賴清理開關未初始化時 `clean` 任務執行失敗
 * `最佳化` 同步 OpenCV 4.8.0 原生程式庫至 NDK r28c (Clang 19.0.1) 重新建置版本 (donor: AutoJs6-Plugin-OpenCV), 4 個 ABI 的 `libopencv_java4.so` 保持 16 KB `PT_LOAD` 對齊並附帶 provenance 清單
-
-# v1.0.1
-
-###### 2026/09/11
-
-* `修復` 在同一個打包應用中依序使用 Paddle OCR 和 Rapid OCR 時可能崩潰的問題
-* `最佳化` 建置階段校驗 64 位原生函式庫的 16 KB 頁面大小對齊, 檢查 manifest 契約並輸出 JSON 報告
-* `依賴` 升級 ONNX Runtime (com.microsoft.onnxruntime:onnxruntime-android) 版本 1.14.0 -> 1.21.1
-* `依賴` 升級 OpenCV 版本 4.5.3 -> 4.8.0
 
 ##### 更多發行歷史可參閱
 
