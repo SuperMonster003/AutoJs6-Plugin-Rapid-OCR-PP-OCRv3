@@ -112,6 +112,12 @@ ocr.rapid()
 
 ******
 
+# v1.0.5
+
+###### 2026/09/15
+
+* `優化` 將 compileSdk 與 targetSdk 提升到 37 (Android 17), 插件行為不受新目標版本影響
+
 # v1.0.4
 
 ###### 2026/09/13
@@ -131,14 +137,6 @@ ocr.rapid()
 
 * `修復` 插件服務重建或重複初始化引擎時, 字典重複附加導致識別文字偏移的問題
 * `修復` 重新初始化時遺留舊 ONNX Session 的問題, 並循序處理同一程序內的初始化與識別以避免狀態競爭
-
-# v1.0.2
-
-###### 2026/09/12
-
-* `修復` 修復原生庫未打包 `libc++_shared.so` 的問題: CMake 現在顯式使用 `c++_shared` STL, 由 AGP 隨 4 個 ABI 一併打包 NDK r28.2 的 libc++, 16 KB 頁大小設備上不再因缺少依賴而無法載入 OCR 引擎
-* `修復` Rapid OCR 原生依賴清理開關未初始化時 `clean` 任務執行失敗
-* `優化` 同步 OpenCV 4.8.0 原生庫至 NDK r28c (Clang 19.0.1) 重編版本 (donor: AutoJs6-Plugin-OpenCV), 4 個 ABI 的 `libopencv_java4.so` 保持 16 KB `PT_LOAD` 對齊並附帶 provenance 清單
 
 ##### 更多發行歷史可參閱
 
@@ -160,7 +158,7 @@ Release 構建:
 .\gradlew.bat :app:assembleRelease
 ```
 
-構建參數來自 `version.properties`, 當前最低 SDK 為 24, 目標 SDK 為 36.
+構建參數來自 `version.properties`, 當前最低 SDK 為 24, 目標 SDK 為 37.
 
 ******
 
