@@ -28,7 +28,7 @@
   "h5_for_more_release_history": "Para más historial de versiones, consulta",
   "h3_build": "Compilación",
   "text_release_build": "Compilación Release",
-  "p_build_params": "Los parámetros de compilación vienen de `version.properties`, con SDK mínimo actual 24 y SDK objetivo 36",
+  "p_build_params": "Los parámetros de compilación vienen de `version.properties`, con SDK mínimo actual 24 y SDK objetivo 37",
   "h3_resource_layout": "Estructura de recursos",
   "p_resource_layout": "`strings.xml` proporciona descripciones localizadas del complemento; `plugin_instruction.md` proporciona instrucciones del complemento mostradas por el host. README y CHANGELOG son generados por `.python/generate_markdown.py` desde archivos fuente JSON",
   "h3_links": "Enlaces",
