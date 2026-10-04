@@ -112,6 +112,12 @@ ocr.rapid()
 
 ******
 
+# v1.0.6
+
+###### 2026/10/04
+
+* `Improvement` Plugin Center icons use the sizes, positions, light and dark artwork, and circular backgrounds adjusted in Icon Studio, retaining reproducible sources and parameters
+
 # v1.0.5
 
 ###### 2026/09/19
@@ -131,13 +137,6 @@ ocr.rapid()
 * `Improvement` Validate release APK versions, signing and the complete variant set before creating download artifacts
 * `Improvement` Images may contain at most 16777216 pixels; raw image buffers are limited to 64 MiB
 * `Improvement` Extend native ABI packaging and plugin metadata to arm64-v8a, armeabi-v7a, x86 and x86_64, with matching universal and per-ABI APKs
-
-# v1.0.3
-
-###### 2026/09/12
-
-* `Fix` Incorrect recognized text after plugin service recreation or repeated engine initialization caused by appending the OCR dictionary again
-* `Fix` Old ONNX sessions retained during reinitialization and races between initialization and recognition in the same process
 
 ##### For more release history, see
 
