@@ -13,7 +13,8 @@
     "支援屏幕截圖, 本地圖像文件和原始 ARGB_8888 圖像輸入.",
     "文本檢測結果包含識別文本, 置信度和邊界框信息.",
     "插件信息, 使用說明, README 與 CHANGELOG 均支援西班牙語/法語/俄語/阿拉伯語/日語/韓語/英語/簡體中文/香港繁體/台灣繁體.",
-    "內置來自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基於 ONNX Runtime 1.21.1 和 OpenCV Mobile 4.8.0 運行.",
+    "內置來自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基於 ONNX Runtime 1.21.1 和 OpenCV 4.8.0 運行.",
+    "64 位原生程式庫 (arm64-v8a/x86_64) 均按 16 KB 頁面大小對齊, 支援 16 KB 頁面大小的裝置",
     "影像最多包含 16777216 個像素, 原始影像緩衝區上限為 64 MiB",
     "編碼圖像最大為 64 MiB, 支援檔案描述符和管道傳輸"
   ],
@@ -35,5 +36,5 @@
   "text_link_autojs6_ocr_docs": "AutoJs6 OCR 文件",
   "text_link_rapid_ocr": "Rapid OCR 官方項目",
   "text_link_rapid_ocr_onnx": "RapidOcrOnnx 官方項目",
-  "text_link_opencv_mobile": "OpenCV Mobile 官方項目"
+  "text_link_opencv": "OpenCV 官方項目"
 }

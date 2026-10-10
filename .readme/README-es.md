@@ -55,7 +55,8 @@ El complemento AutoJs6 Rapid OCR (PP-OCRv3 Mobile) agrega reconocimiento óptico
 - Admite capturas de pantalla, archivos de imagen locales y entrada de imagen ARGB_8888 sin procesar.
 - Los resultados de detección incluyen texto reconocido, puntuaciones de confianza y cuadros delimitadores.
 - La información del complemento, las instrucciones, README y CHANGELOG admiten español/francés/ruso/árabe/japonés/coreano/inglés/chino simplificado/chino tradicional de Hong Kong/chino tradicional de Taiwán.
-- Incluye modelos ONNX de CPU PP-OCRv3 Mobile de RapidOcrOnnx 1.2.2, ejecutados con ONNX Runtime 1.21.1 y OpenCV Mobile 4.8.0.
+- Incluye modelos ONNX de CPU PP-OCRv3 Mobile de RapidOcrOnnx 1.2.2, ejecutados con ONNX Runtime 1.21.1 y OpenCV 4.8.0.
+- Las bibliotecas nativas de 64 bits (arm64-v8a/x86_64) están alineadas a páginas de 16 KB y funcionan en dispositivos con páginas de 16 KB
 - Las imágenes admiten hasta 16777216 píxeles; los búferes de imagen sin procesar se limitan a 64 MiB
 - La imagen codificada admite hasta 64 MiB mediante descriptores de archivo y tuberías
 
@@ -118,6 +119,7 @@ ocr.rapid()
 
 * `Mejora` Los iconos del centro de plugins usan los tamaños, posiciones, imágenes claras y oscuras y fondos circulares ajustados en Icon Studio, conservando fuentes y parámetros reproducibles
 * `Mejora` Los iconos de información de la aplicación de Android comparten las imágenes y los fondos claros y oscuros de Icon Studio, conservando las imágenes transparentes del centro de plugins y las opciones del lanzador
+* `Mejora` El manifiesto del paquete declara las ABI compatibles (`org.autojs.plugin.contract.SUPPORTED_ABIS`) para el host de AutoJs6 y el índice oficial de complementos, mediante los plugins de compilación compartidos 1.9.0
 
 # v1.0.5
 
@@ -187,7 +189,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 - Documentación OCR de AutoJs6: https://docs.autojs6.com/#/ocr
 - Proyecto oficial Rapid OCR: https://github.com/RapidAI/RapidOCR
 - Proyecto oficial RapidOcrOnnx: https://github.com/RapidAI/RapidOcrOnnx
-- Proyecto OpenCV Mobile: https://github.com/nihui/opencv-mobile
+- Proyecto OpenCV: https://github.com/opencv/opencv
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/blob/master/docs/16kb.md)

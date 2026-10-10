@@ -10,6 +10,7 @@
 
 * `Amélioration` Les icônes du centre de plugins utilisent les tailles, positions, images claires et sombres et fonds circulaires réglés dans Icon Studio, avec les sources et paramètres permettant de les reproduire
 * `Amélioration` Les icônes des informations d'application Android utilisent les illustrations et les fonds clairs et sombres d'Icon Studio, en conservant les images transparentes du centre de plugins et les choix du lanceur
+* `Amélioration` Le manifeste du paquet déclare les ABI prises en charge (`org.autojs.plugin.contract.SUPPORTED_ABIS`) pour l'hôte AutoJs6 et l'index officiel des plugins, avec les plugins de compilation partagés 1.9.0
 
 # v1.0.5
 
@@ -51,6 +52,7 @@
 ###### 2026/09/11
 
 * `Correction` Un plantage lors de l'utilisation successive de Paddle OCR et Rapid OCR dans la même application empaquetée
+* `Amélioration` Bibliothèque native RapidOcr recompilée avec le NDK r28.2 et des options d'édition de liens explicites pour les pages de 16 KB; les bibliothèques 64 bits RapidOcr et ONNX Runtime utilisent un alignement `PT_LOAD` de 16 KB
 * `Amélioration` Vérification à la compilation de l'alignement des pages de 16 KB des bibliothèques natives 64 bits, avec contrôle du contrat manifest et rapports JSON
 * `Dépendance` Mise a niveau de ONNX Runtime (com.microsoft.onnxruntime:onnxruntime-android) version 1.14.0 -> 1.21.1
 * `Dépendance` Mise à jour de OpenCV version 4.5.3 à 4.8.0

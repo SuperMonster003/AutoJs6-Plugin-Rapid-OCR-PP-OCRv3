@@ -10,6 +10,7 @@
 
 * `优化` 插件中心图标采用统一工作台调整后的尺寸, 位置, 亮暗图稿与圆形底色, 保留可重建原稿和参数
 * `优化` Android 系统应用信息图标与图标工作台共用图稿和亮暗底色, 保留插件中心透明图稿及现有启动器选项
+* `优化` 安装包清单声明插件支持的 ABI (`org.autojs.plugin.contract.SUPPORTED_ABIS`), 供 AutoJs6 宿主与官方插件索引读取 (共享构建插件 1.9.0)
 
 # v1.0.5
 
@@ -51,6 +52,7 @@
 ###### 2026/09/11
 
 * `修复` 在同一个打包应用中依次使用 Paddle OCR 和 Rapid OCR 时可能崩溃的问题
+* `优化` RapidOcr 原生库改用 NDK r28.2 构建并显式指定 16 KB 内存页链接参数, 64 位 RapidOcr 与 ONNX Runtime 原生库均按 16 KB 内存页对齐
 * `优化` 构建阶段校验 64 位原生库的 16 KB 内存页对齐及 Manifest 配置, 并输出校验报告
 * `依赖` 升级 ONNX Runtime (com.microsoft.onnxruntime:onnxruntime-android) 版本 1.14.0 -> 1.21.1
 * `依赖` 升级 OpenCV 版本 4.5.3 -> 4.8.0

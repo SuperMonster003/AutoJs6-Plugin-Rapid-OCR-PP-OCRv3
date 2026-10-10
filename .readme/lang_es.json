@@ -13,7 +13,8 @@
     "Admite capturas de pantalla, archivos de imagen locales y entrada de imagen ARGB_8888 sin procesar.",
     "Los resultados de detección incluyen texto reconocido, puntuaciones de confianza y cuadros delimitadores.",
     "La información del complemento, las instrucciones, README y CHANGELOG admiten español/francés/ruso/árabe/japonés/coreano/inglés/chino simplificado/chino tradicional de Hong Kong/chino tradicional de Taiwán.",
-    "Incluye modelos ONNX de CPU PP-OCRv3 Mobile de RapidOcrOnnx 1.2.2, ejecutados con ONNX Runtime 1.21.1 y OpenCV Mobile 4.8.0.",
+    "Incluye modelos ONNX de CPU PP-OCRv3 Mobile de RapidOcrOnnx 1.2.2, ejecutados con ONNX Runtime 1.21.1 y OpenCV 4.8.0.",
+    "Las bibliotecas nativas de 64 bits (arm64-v8a/x86_64) están alineadas a páginas de 16 KB y funcionan en dispositivos con páginas de 16 KB",
     "Las imágenes admiten hasta 16777216 píxeles; los búferes de imagen sin procesar se limitan a 64 MiB",
     "La imagen codificada admite hasta 64 MiB mediante descriptores de archivo y tuberías"
   ],
@@ -35,5 +36,5 @@
   "text_link_autojs6_ocr_docs": "Documentación OCR de AutoJs6",
   "text_link_rapid_ocr": "Proyecto oficial Rapid OCR",
   "text_link_rapid_ocr_onnx": "Proyecto oficial RapidOcrOnnx",
-  "text_link_opencv_mobile": "Proyecto OpenCV Mobile"
+  "text_link_opencv": "Proyecto OpenCV"
 }

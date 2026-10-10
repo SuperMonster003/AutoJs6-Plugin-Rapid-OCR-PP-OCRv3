@@ -10,6 +10,7 @@
 
 * `優化` 外掛程式中心圖示採用統一工作台調整後的尺寸, 位置, 明暗圖稿與圓形底色, 保留可重建原稿和參數
 * `優化` Android 系統應用程式資訊圖示與圖示工作台共用圖稿及明暗底色, 保留外掛程式中心透明圖稿與現有啟動器選項
+* `優化` 安裝包清單聲明外掛支援的 ABI (`org.autojs.plugin.contract.SUPPORTED_ABIS`), 供 AutoJs6 宿主與官方外掛索引讀取 (共用構建外掛 1.9.0)
 
 # v1.0.5
 
@@ -51,6 +52,7 @@
 ###### 2026/09/11
 
 * `修復` 在同一個打包應用中依次使用 Paddle OCR 和 Rapid OCR 時可能崩潰的問題
+* `優化` RapidOcr 原生程式庫改用 NDK r28.2 構建並明確指定 16 KB 頁面大小連結參數, 64 位 RapidOcr 與 ONNX Runtime 原生程式庫均按 16 KB 頁面大小對齊
 * `優化` 建置階段校驗 64 位原生程式庫的 16 KB 頁面大小對齊, 檢查 manifest 契約並輸出 JSON 報告
 * `依賴` 升級 ONNX Runtime (com.microsoft.onnxruntime:onnxruntime-android) 版本 1.14.0 -> 1.21.1
 * `依賴` 升級 OpenCV 版本 4.5.3 -> 4.8.0

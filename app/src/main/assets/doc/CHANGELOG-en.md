@@ -10,6 +10,7 @@
 
 * `Improvement` Plugin Center icons use the sizes, positions, light and dark artwork, and circular backgrounds adjusted in Icon Studio, retaining reproducible sources and parameters
 * `Improvement` Android App info icons share Icon Studio artwork and light/dark backgrounds while preserving transparent Plugin Center artwork and existing launcher choices
+* `Improvement` The package manifest declares the supported ABIs (`org.autojs.plugin.contract.SUPPORTED_ABIS`) for the AutoJs6 host and the official plugin index, using shared build plugins 1.9.0
 
 # v1.0.5
 
@@ -51,6 +52,7 @@
 ###### 2026/09/11
 
 * `Fix` A crash when Paddle OCR and Rapid OCR are used sequentially in the same packaged app
+* `Improvement` Rebuilt the RapidOcr native library with NDK r28.2 and explicit 16 KB page link flags; 64-bit RapidOcr and ONNX Runtime libraries use 16 KB `PT_LOAD` alignment
 * `Improvement` Build verification of 16 KB page alignment for 64-bit native libraries, including manifest contract checks and JSON reports
 * `Dependency` Upgraded ONNX Runtime (com.microsoft.onnxruntime:onnxruntime-android) version 1.14.0 -> 1.21.1
 * `Dependency` Upgraded OpenCV version from 4.5.3 -> 4.8.0

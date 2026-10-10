@@ -55,7 +55,8 @@
 - يدعم لقطات الشاشة, وملفات الصور المحلية, وإدخال صور ARGB_8888 الخام.
 - تتضمن نتائج اكتشاف النص النص المتعرف عليه, ودرجات الثقة, ومربعات الإحاطة.
 - تدعم معلومات المكون الإضافي, والتعليمات, و README, و CHANGELOG الإسبانية/الفرنسية/الروسية/العربية/اليابانية/الكورية/الإنجليزية/الصينية المبسطة/الصينية التقليدية في هونغ كونغ/الصينية التقليدية في تايوان.
-- يتضمن نماذج PP-OCRv3 Mobile ONNX للمعالج من RapidOcrOnnx 1.2.2, ويشغلها باستخدام ONNX Runtime 1.21.1 و OpenCV Mobile 4.8.0.
+- يتضمن نماذج PP-OCRv3 Mobile ONNX للمعالج من RapidOcrOnnx 1.2.2, ويشغلها باستخدام ONNX Runtime 1.21.1 و OpenCV 4.8.0.
+- تُحاذى المكتبات الأصلية ذات 64 بت (arm64-v8a/x86_64) على صفحات 16 KB وتعمل على الأجهزة ذات صفحات الذاكرة بحجم 16 KB
 - تقبل الصور حتى 16777216 بكسل, ويقتصر حجم مخزن الصورة الخام على 64 MiB
 - يقتصر حجم الصورة المشفرة على 64 MiB مع دعم واصفات الملفات والأنابيب
 
@@ -118,6 +119,7 @@ ocr.rapid()
 
 * `تحسين` تستخدم أيقونات مركز الملحقات الأحجام والمواضع والصور الفاتحة والداكنة والخلفيات الدائرية المعدلة في Icon Studio مع الاحتفاظ بالمصادر والمعلمات لإعادة إنتاجها
 * `تحسين` تستخدم أيقونات معلومات التطبيق في Android صور Icon Studio وخلفياته الفاتحة والداكنة مع الحفاظ على الصور الشفافة في مركز الملحقات وخيارات المشغل الحالية
+* `تحسين` يعلن ملف manifest للحزمة عن واجهات ABI المدعومة (`org.autojs.plugin.contract.SUPPORTED_ABIS`) لمضيف AutoJs6 وفهرس الإضافات الرسمي, باستخدام إضافات البناء المشتركة 1.9.0
 
 # v1.0.5
 
@@ -187,7 +189,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 - وثائق AutoJs6 OCR: https://docs.autojs6.com/#/ocr
 - مشروع Rapid OCR الرسمي: https://github.com/RapidAI/RapidOCR
 - مشروع RapidOcrOnnx الرسمي: https://github.com/RapidAI/RapidOcrOnnx
-- مشروع OpenCV Mobile: https://github.com/nihui/opencv-mobile
+- مشروع OpenCV: https://github.com/opencv/opencv
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/blob/master/docs/16kb.md)

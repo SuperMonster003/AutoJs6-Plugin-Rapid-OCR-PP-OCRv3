@@ -55,7 +55,8 @@ AutoJs6 Rapid OCR (PP-OCRv3 Mobile) 插件為 AutoJs6 提供基於 Rapid OCR 的
 - 支援屏幕截圖, 本地圖像文件和原始 ARGB_8888 圖像輸入.
 - 文本檢測結果包含識別文本, 置信度和邊界框信息.
 - 插件信息, 使用說明, README 與 CHANGELOG 均支援西班牙語/法語/俄語/阿拉伯語/日語/韓語/英語/簡體中文/香港繁體/台灣繁體.
-- 內置來自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基於 ONNX Runtime 1.21.1 和 OpenCV Mobile 4.8.0 運行.
+- 內置來自 RapidOcrOnnx 1.2.2 的 PP-OCRv3 Mobile ONNX CPU 模型, 基於 ONNX Runtime 1.21.1 和 OpenCV 4.8.0 運行.
+- 64 位原生程式庫 (arm64-v8a/x86_64) 均按 16 KB 頁面大小對齊, 支援 16 KB 頁面大小的裝置
 - 影像最多包含 16777216 個像素, 原始影像緩衝區上限為 64 MiB
 - 編碼圖像最大為 64 MiB, 支援檔案描述符和管道傳輸
 
@@ -118,6 +119,7 @@ ocr.rapid()
 
 * `優化` 外掛程式中心圖示採用統一工作台調整後的尺寸, 位置, 明暗圖稿與圓形底色, 保留可重建原稿和參數
 * `優化` Android 系統應用程式資訊圖示與圖示工作台共用圖稿及明暗底色, 保留外掛程式中心透明圖稿與現有啟動器選項
+* `優化` 安裝包清單聲明外掛支援的 ABI (`org.autojs.plugin.contract.SUPPORTED_ABIS`), 供 AutoJs6 宿主與官方外掛索引讀取 (共用構建外掛 1.9.0)
 
 # v1.0.5
 
@@ -187,7 +189,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 - AutoJs6 OCR 文件: https://docs.autojs6.com/#/ocr
 - Rapid OCR 官方項目: https://github.com/RapidAI/RapidOCR
 - RapidOcrOnnx 官方項目: https://github.com/RapidAI/RapidOcrOnnx
-- OpenCV Mobile 官方項目: https://github.com/nihui/opencv-mobile
+- OpenCV 官方項目: https://github.com/opencv/opencv
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/blob/master/docs/16kb.md)

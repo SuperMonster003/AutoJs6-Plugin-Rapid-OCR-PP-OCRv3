@@ -5,6 +5,9 @@
  * Transformed by SuperMonster003 on Sep 30, 2025.
  */
 
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
+
 plugins {
     id("org.autojs.build.utils")
     id("org.autojs.build.properties")
@@ -84,9 +87,76 @@ val extractOpenCvNative by tasks.registering(Sync::class) {
     into(openCvNativeDirectory)
 }
 
+// Provenance records pin the exact ONNX Runtime AAR and model assets validated on 4 KB and 16 KB devices.
+// zh-CN: 来源记录固定了在 4 KB 与 16 KB 设备上验证过的 ONNX Runtime AAR 与模型资产.
+val onnxRuntimeProvenanceFile = layout.projectDirectory.file("onnxruntime.provenance.json")
+val modelsProvenanceFile = layout.projectDirectory.file("models.provenance.json")
+val modelsDirectory = layout.projectDirectory.dir("src/main/assets/models")
+val expectedOnnxRuntimeVersion = versionMap["ONNX_RUNTIME"] as String
+val expectedModelsVersion = versionMap["ONNX"] as String
+val verifyThirdPartyProvenance by tasks.registering {
+    group = "verification"
+    description = "Verifies the ONNX Runtime AAR and bundled models against the recorded SHA-256 provenance"
+    val onnxRuntimeAar = onnxRuntimeNative
+    val stamp = layout.buildDirectory.file("provenance/verified.txt")
+    inputs.files(onnxRuntimeAar).withPropertyName("onnxRuntimeAar")
+    inputs.files(onnxRuntimeProvenanceFile, modelsProvenanceFile).withPropertyName("provenance")
+    inputs.files(fileTree(modelsDirectory)).withPropertyName("models")
+    outputs.file(stamp)
+    doLast {
+        fun sha256(file: File): String {
+            val digest = MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(1 shl 16)
+                while (true) {
+                    val read = input.read(buffer)
+                    if (read < 0) break
+                    digest.update(buffer, 0, read)
+                }
+            }
+            return digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
+        }
+
+        fun verify(label: String, file: File, bytes: Long, expectedSha256: String) {
+            check(file.isFile) { "$label is missing: $file" }
+            check(file.length() == bytes) { "$label size mismatch: expected=$bytes actual=${file.length()} ($file)" }
+            val actual = sha256(file)
+            check(actual.equals(expectedSha256, ignoreCase = true)) {
+                "$label SHA-256 mismatch: expected=$expectedSha256 actual=$actual ($file)"
+            }
+        }
+
+        val slurper = JsonSlurper()
+        val onnxRuntime = slurper.parse(onnxRuntimeProvenanceFile.asFile) as Map<*, *>
+        check(onnxRuntime["version"] == expectedOnnxRuntimeVersion) {
+            "onnxruntime.provenance.json records ${onnxRuntime["version"]}, but RAPID_OCR_ONNX_RUNTIME_VERSION is $expectedOnnxRuntimeVersion"
+        }
+        val artifact = onnxRuntime["artifact"] as Map<*, *>
+        verify("ONNX Runtime AAR", onnxRuntimeAar.singleFile, (artifact["bytes"] as Number).toLong(), artifact["sha256"] as String)
+
+        val models = slurper.parse(modelsProvenanceFile.asFile) as Map<*, *>
+        check(models["version"] == expectedModelsVersion) {
+            "models.provenance.json records ${models["version"]}, but RAPID_OCR_ONNX_VERSION is $expectedModelsVersion"
+        }
+        val assets = models["assets"] as List<*>
+        check(assets.isNotEmpty()) { "models.provenance.json lists no assets" }
+        assets.forEach { entry ->
+            val asset = entry as Map<*, *>
+            val name = asset["file"] as String
+            verify("Model asset $name", modelsDirectory.file(name).asFile, (asset["bytes"] as Number).toLong(), asset["sha256"] as String)
+        }
+
+        stamp.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText("onnxruntime=${artifact["sha256"]}\nmodels=${assets.size}\n")
+        }
+    }
+}
+extractOnnxRuntimeNative.configure { dependsOn(verifyThirdPartyProvenance) }
+
 tasks.configureEach {
     if (name == "preBuild" || name.startsWith("configureCMake") || name.startsWith("buildCMake")) {
-        dependsOn(extractOnnxRuntimeNative, extractOpenCvNative)
+        dependsOn(verifyThirdPartyProvenance, extractOnnxRuntimeNative, extractOpenCvNative)
     }
 }
 

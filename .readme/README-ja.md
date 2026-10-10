@@ -55,7 +55,8 @@ AutoJs6 Rapid OCR (PP-OCRv3 Mobile) プラグインは Rapid OCR を利用した
 - スクリーンショット, ローカル画像ファイル, RAW ARGB_8888 画像入力をサポートします.
 - テキスト検出結果には認識テキスト, 信頼度スコア, 境界ボックスが含まれます.
 - プラグイン情報, 使用手順, README, CHANGELOG はスペイン語/フランス語/ロシア語/アラビア語/日本語/韓国語/英語/簡体中国語/香港繁体中国語/台湾繁体中国語をサポートします.
-- RapidOcrOnnx 1.2.2 の PP-OCRv3 Mobile ONNX CPU モデルを同梱し, ONNX Runtime 1.21.1 と OpenCV Mobile 4.8.0 で実行します.
+- RapidOcrOnnx 1.2.2 の PP-OCRv3 Mobile ONNX CPU モデルを同梱し, ONNX Runtime 1.21.1 と OpenCV 4.8.0 で実行します.
+- 64 ビットのネイティブライブラリ (arm64-v8a/x86_64) はすべて 16 KB ページにアラインされ, 16 KB ページサイズのデバイスで動作します
 - 画像は最大 16777216 ピクセルまで, 生画像バッファーは 64 MiB まで対応
 - エンコード済み画像は 64 MiB まで対応し ファイル記述子とパイプを使用できます
 
@@ -118,6 +119,7 @@ ocr.rapid()
 
 * `改善` プラグインセンターのアイコンに Icon Studio で調整したサイズ, 位置, 明暗の図稿と円形背景を適用し, 再生成可能な原稿とパラメーターを保持
 * `改善` Android のアプリ情報アイコンに Icon Studio と共通の図案と明暗の背景色を使用し, プラグインセンターの透明な図案と既存のランチャー設定を維持
+* `改善` 共有ビルドプラグイン 1.9.0 により, パッケージのマニフェストで対応 ABI (`org.autojs.plugin.contract.SUPPORTED_ABIS`) を宣言し, AutoJs6 ホストと公式プラグインインデックスから参照可能に
 
 # v1.0.5
 
@@ -187,7 +189,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 - AutoJs6 OCR ドキュメント: https://docs.autojs6.com/#/ocr
 - Rapid OCR 公式プロジェクト: https://github.com/RapidAI/RapidOCR
 - RapidOcrOnnx 公式プロジェクト: https://github.com/RapidAI/RapidOcrOnnx
-- OpenCV Mobile プロジェクト: https://github.com/nihui/opencv-mobile
+- OpenCV プロジェクト: https://github.com/opencv/opencv
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/blob/master/docs/16kb.md)

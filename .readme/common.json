@@ -8,6 +8,6 @@
   "docs_ocr_url": "https://docs.autojs6.com/#/ocr",
   "rapid_ocr_url": "https://github.com/RapidAI/RapidOCR",
   "rapid_ocr_onnx_url": "https://github.com/RapidAI/RapidOcrOnnx",
-  "opencv_mobile_url": "https://github.com/nihui/opencv-mobile",
+  "opencv_url": "https://github.com/opencv/opencv",
   "api_methods": "ocr.rapid.recognizeText(image)\nocr.rapid.detect(image)\nocr.rapid(image)\nocr.rapid.recognizeText()\nocr.rapid()"
 }

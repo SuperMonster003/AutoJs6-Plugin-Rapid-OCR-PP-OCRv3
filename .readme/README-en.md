@@ -55,7 +55,8 @@ The AutoJs6 Rapid OCR (PP-OCRv3 Mobile) plugin adds local optical character reco
 - Supports screenshots, local image files, and raw ARGB_8888 image input.
 - Text detection results include recognized text, confidence scores, and bounding boxes.
 - Plugin information, instructions, README, and CHANGELOG support Spanish/French/Russian/Arabic/Japanese/Korean/English/Simplified Chinese/Hong Kong Traditional Chinese/Taiwan Traditional Chinese.
-- Bundles PP-OCRv3 Mobile ONNX CPU models from RapidOcrOnnx 1.2.2 and runs them with ONNX Runtime 1.21.1 and OpenCV Mobile 4.8.0.
+- Bundles PP-OCRv3 Mobile ONNX CPU models from RapidOcrOnnx 1.2.2 and runs them with ONNX Runtime 1.21.1 and OpenCV 4.8.0.
+- 64-bit native libraries (arm64-v8a/x86_64) are aligned to 16 KB pages and run on devices with 16 KB page sizes
 - Images may contain at most 16777216 pixels; raw image buffers are limited to 64 MiB
 - Encoded image input is limited to 64 MiB and supports file descriptors and pipes
 
@@ -118,6 +119,7 @@ ocr.rapid()
 
 * `Improvement` Plugin Center icons use the sizes, positions, light and dark artwork, and circular backgrounds adjusted in Icon Studio, retaining reproducible sources and parameters
 * `Improvement` Android App info icons share Icon Studio artwork and light/dark backgrounds while preserving transparent Plugin Center artwork and existing launcher choices
+* `Improvement` The package manifest declares the supported ABIs (`org.autojs.plugin.contract.SUPPORTED_ABIS`) for the AutoJs6 host and the official plugin index, using shared build plugins 1.9.0
 
 # v1.0.5
 
@@ -187,7 +189,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 - AutoJs6 OCR docs: https://docs.autojs6.com/#/ocr
 - Rapid OCR official project: https://github.com/RapidAI/RapidOCR
 - RapidOcrOnnx official project: https://github.com/RapidAI/RapidOcrOnnx
-- OpenCV Mobile project: https://github.com/nihui/opencv-mobile
+- OpenCV project: https://github.com/opencv/opencv
 
 
 [16 KB page alignment and build verification](https://github.com/SuperMonster003/AutoJs6-Plugin-Rapid-OCR-PP-OCRv3/blob/master/docs/16kb.md)

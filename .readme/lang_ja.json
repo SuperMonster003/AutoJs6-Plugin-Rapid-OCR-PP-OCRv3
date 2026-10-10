@@ -13,7 +13,8 @@
     "スクリーンショット, ローカル画像ファイル, RAW ARGB_8888 画像入力をサポートします.",
     "テキスト検出結果には認識テキスト, 信頼度スコア, 境界ボックスが含まれます.",
     "プラグイン情報, 使用手順, README, CHANGELOG はスペイン語/フランス語/ロシア語/アラビア語/日本語/韓国語/英語/簡体中国語/香港繁体中国語/台湾繁体中国語をサポートします.",
-    "RapidOcrOnnx 1.2.2 の PP-OCRv3 Mobile ONNX CPU モデルを同梱し, ONNX Runtime 1.21.1 と OpenCV Mobile 4.8.0 で実行します.",
+    "RapidOcrOnnx 1.2.2 の PP-OCRv3 Mobile ONNX CPU モデルを同梱し, ONNX Runtime 1.21.1 と OpenCV 4.8.0 で実行します.",
+    "64 ビットのネイティブライブラリ (arm64-v8a/x86_64) はすべて 16 KB ページにアラインされ, 16 KB ページサイズのデバイスで動作します",
     "画像は最大 16777216 ピクセルまで, 生画像バッファーは 64 MiB まで対応",
     "エンコード済み画像は 64 MiB まで対応し ファイル記述子とパイプを使用できます"
   ],
@@ -35,5 +36,5 @@
   "text_link_autojs6_ocr_docs": "AutoJs6 OCR ドキュメント",
   "text_link_rapid_ocr": "Rapid OCR 公式プロジェクト",
   "text_link_rapid_ocr_onnx": "RapidOcrOnnx 公式プロジェクト",
-  "text_link_opencv_mobile": "OpenCV Mobile プロジェクト"
+  "text_link_opencv": "OpenCV プロジェクト"
 }

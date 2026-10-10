@@ -14,7 +14,7 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
-      - run: ./gradlew --no-daemon --max-workers=2 :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest
+      - run: ./gradlew --no-daemon --max-workers=2 :app:assembleDebug :app:testDebugUnitTest :app:assembleDebugAndroidTest :libs:rapidocr:assembleDebugAndroidTest
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -56,4 +56,4 @@ jobs:
           ram-size: 4096M
           script: |
             test "$(adb shell getconf PAGE_SIZE | tr -d '\r')" = "${{ matrix.page-size }}"
-            ./gradlew --no-daemon --max-workers=2 :app:connectedDebugAndroidTest
+            ./gradlew --no-daemon --max-workers=2 :app:connectedDebugAndroidTest :libs:rapidocr:connectedDebugAndroidTest

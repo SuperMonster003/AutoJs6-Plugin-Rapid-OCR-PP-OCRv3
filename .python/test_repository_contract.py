@@ -1,9 +1,11 @@
 """Source-level release contracts; device/Binder tests remain separate."""
 from pathlib import Path
+import hashlib
 import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 A = "{http://schemas.android.com/apk/res/android}"
@@ -59,10 +61,65 @@ class RepositoryContractTest(unittest.TestCase):
     def test_icon_and_public_build_platform(self):
         self.assertTrue((ROOT/"app/src/main/res/mipmap/ic_launcher.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
         settings = (ROOT/"settings.gradle.kts").read_text(encoding="utf-8")
-        self.assertIn('version "1.8.3"', settings)
+        for plugin in ["autojs6-platform-versions", "autojs6-native-alignment"]:
+            self.assertIn(f'id("io.github.supermonster003.{plugin}") version "1.9.0"', settings)
         self.assertNotIn("autojs.buildPlugins.includeBuild", settings)
+        self.assertNotIn("mavenLocal", settings)
         name = re.search(r'rootProject.name\s*=\s*"([^"]+)"', settings).group(1)
         self.assertEqual(name.lower(), name)
+
+    def test_sixteen_kb_native_contract(self):
+        """16 KB roadmap P2.4, X1 and P5.1 guards; device runs remain the runtime evidence."""
+        manifest_text = (ROOT/"app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
+        self.assertNotIn("pageSizeCompat", manifest_text)
+        app = ET.fromstring(manifest_text).find("application")
+        declared = {item.get(A+"name"): item.get(A+"value") for item in app.findall("meta-data")}
+        self.assertEqual("16384", declared.get("org.autojs.plugin.contract.NATIVE_PAGE_ALIGNMENT"))
+        application_build = (ROOT/"app/build.gradle.kts").read_text(encoding="utf-8")
+        self.assertIn('id("io.github.supermonster003.autojs6-native-alignment")', application_build)
+        self.assertIn("jniLibs.useLegacyPackaging = true", application_build)
+        self.assertNotIn("autojs.nativeAlignment.skip", application_build)
+        cmake = (ROOT/"libs/rapidocr/src/main/cpp/CMakeLists.txt").read_text(encoding="utf-8")
+        link = re.search(r"target_link_options\(RapidOcr PRIVATE([^)]*)\)", cmake)
+        self.assertIsNotNone(link, "libRapidOcr.so must carry explicit page-size link flags")
+        for flag in ["-Wl,-z,max-page-size=16384", "-Wl,-z,common-page-size=16384"]:
+            self.assertIn(flag, link.group(1))
+        commands = "\n".join(line for line in cmake.splitlines() if not line.lstrip().startswith("#"))
+        self.assertNotRegex(commands, r"(?i)openmp", "a second static OpenMP runtime aborts beside Paddle Lite")
+        module = (ROOT/"libs/rapidocr/build.gradle.kts").read_text(encoding="utf-8")
+        self.assertIn('"-DANDROID_STL=c++_shared"', module, "libopencv_java4.so needs the packaged libc++_shared.so")
+        self.assertIn("com.microsoft.onnxruntime:onnxruntime-android:", module)
+        self.assertNotIn("OnnxruntimeBuilder", module)
+        properties = dict(line.split("=", 1) for line in (ROOT/"version.properties").read_text(encoding="utf-8").splitlines() if "=" in line and not line.startswith("#"))
+        ndk = tuple(int(part) for part in properties["RAPID_OCR_NDK_VERSION"].split(".")[:2])
+        self.assertGreaterEqual(ndk, (28, 2), "the roadmap NDK floor is r28.2")
+
+    def test_third_party_provenance_records(self):
+        properties = dict(line.split("=", 1) for line in (ROOT/"version.properties").read_text(encoding="utf-8").splitlines() if "=" in line and not line.startswith("#"))
+        abis = {"arm64-v8a", "armeabi-v7a", "x86", "x86_64"}
+        runtime = json.loads((ROOT/"libs/rapidocr/onnxruntime.provenance.json").read_text(encoding="utf-8"))
+        self.assertEqual(properties["RAPID_OCR_ONNX_RUNTIME_VERSION"], runtime["version"])
+        self.assertTrue(runtime["artifact"]["coordinates"].endswith(":" + runtime["version"] + "@aar"))
+        self.assertRegex(runtime["artifact"]["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(abis, {item["abi"] for item in runtime["libraries"]})
+        for item in runtime["libraries"]:
+            self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
+            if item["abi"] in {"arm64-v8a", "x86_64"}:
+                self.assertGreaterEqual(item["min_load_alignment"], 16384, item["abi"])
+        models = json.loads((ROOT/"libs/rapidocr/models.provenance.json").read_text(encoding="utf-8"))
+        self.assertEqual(properties["RAPID_OCR_ONNX_VERSION"], models["version"])
+        engine = (ROOT/"libs/rapidocr/src/main/java/com/benjaminwan/ocrlibrary/OcrEngine.java").read_text(encoding="utf-8")
+        self.assertEqual(set(re.findall(r'"models/([^"]+)"', engine)), {item["file"] for item in models["assets"]})
+        for item in models["assets"]:
+            self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
+            self.assertGreater(item["bytes"], 0)
+        opencv = json.loads((ROOT/"libs/opencv-native-4.8.0.provenance.json").read_text(encoding="utf-8"))
+        aar = ROOT/"libs/opencv-native-4.8.0.aar"
+        self.assertEqual(opencv["sha256"], hashlib.sha256(aar.read_bytes()).hexdigest())
+        with zipfile.ZipFile(aar) as archive:
+            libraries = {name for name in archive.namelist() if name.startswith("jni/") and name.endswith(".so")}
+        self.assertEqual({f"jni/{abi}/libopencv_java4.so" for abi in abis}, libraries)
+        self.assertEqual(libraries, {name for name in opencv["entries"] if name.startswith("jni/")})
 
 
     def test_fixed_android_upgrade_offset(self):
