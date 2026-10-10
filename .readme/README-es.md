@@ -115,12 +115,15 @@ ocr.rapid()
 
 # v1.0.6
 
-###### 2026/10/05
+###### 2026/10/10
 
 * `Corrección` Los assets del APK incluían un archivo marcador de despliegue de modelos vacío
+* `Corrección` Los fallos nativos durante la carga del modelo o la inferencia cerraban el proceso del plugin; ahora se devuelven al host como errores
 * `Mejora` Los iconos del centro de plugins usan los tamaños, posiciones, imágenes claras y oscuras y fondos circulares ajustados en Icon Studio, conservando fuentes y parámetros reproducibles
 * `Mejora` Los iconos de información de la aplicación de Android comparten las imágenes y los fondos claros y oscuros de Icon Studio, conservando las imágenes transparentes del centro de plugins y las opciones del lanzador
 * `Mejora` El manifiesto del paquete declara las ABI compatibles (`org.autojs.plugin.contract.SUPPORTED_ABIS`) para el host de AutoJs6 y el índice oficial de complementos, mediante los plugins de compilación compartidos 1.9.0
+* `Mejora` OpenCV se enlaza de forma estática y privada y solo se exportan los métodos JNI; el APK ya no incluye libopencv_java4.so, es más pequeño y las aplicaciones empaquetadas pueden usarlo junto con otra versión de OpenCV
+* `Dependencia` Reemplazado el runtime compartido de OpenCV 4.8.0 por las bibliotecas estáticas de OpenCV Android SDK 4.8.0
 
 # v1.0.5
 

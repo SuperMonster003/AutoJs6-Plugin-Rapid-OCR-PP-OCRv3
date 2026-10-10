@@ -116,17 +116,24 @@ class RepositoryContractTest(unittest.TestCase):
         for item in models["assets"]:
             self.assertRegex(item["sha256"], r"^[0-9a-f]{64}$")
             self.assertGreater(item["bytes"], 0)
-        opencv = json.loads((ROOT/"libs/opencv-native-4.8.0.provenance.json").read_text(encoding="utf-8"))
-        aar = ROOT/"libs/opencv-native-4.8.0.aar"
-        self.assertEqual(opencv["sha256"], hashlib.sha256(aar.read_bytes()).hexdigest())
-        self.assertRegex(opencv["date"], r"^\d{4}-\d{2}-\d{2}$")
-        donor_ndk = tuple(int(part) for part in opencv["donorBuild"]["androidNdkVersion"].split(".")[:2])
-        self.assertGreaterEqual(donor_ndk, (28, 2), "the OpenCV donor must come from the r28.2 rebuild")
-        self.assertGreaterEqual(opencv["donorBuild"]["elfLoadSegmentAlignmentBytes"], 16384)
-        with zipfile.ZipFile(aar) as archive:
-            libraries = {name for name in archive.namelist() if name.startswith("jni/") and name.endswith(".so")}
-        self.assertEqual({f"jni/{abi}/libopencv_java4.so" for abi in abis}, libraries)
-        self.assertEqual(libraries, {name for name in opencv["entries"] if name.startswith("jni/")})
+        # The engine links a private static OpenCV from the official SDK and ships no libopencv_java4.so.
+        version = properties["RAPID_OCR_OPENCV_VERSION"]
+        opencv = json.loads((ROOT/f"libs/opencv-android-sdk-{version}.provenance.json").read_text(encoding="utf-8"))
+        self.assertEqual(version, opencv["opencvVersion"])
+        self.assertEqual("static", opencv["linkage"])
+        self.assertEqual(version, opencv["upstream"]["tag"])
+        self.assertRegex(opencv["upstream"]["commit"], r"^[0-9a-f]{40}$")
+        self.assertRegex(opencv["upstream"]["archiveSha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(abis, set(opencv["staticLibraries"]))
+        for abi, libraries in opencv["staticLibraries"].items():
+            self.assertIn(f"staticlibs/{abi}/libopencv_core.a", libraries)
+            self.assertIn(f"staticlibs/{abi}/libopencv_imgproc.a", libraries)
+            for digest in libraries.values():
+                self.assertRegex(digest, r"^[0-9a-f]{64}$")
+        self.assertFalse(list((ROOT/"libs").glob("opencv-native-*")), "The OpenCV plugin donor AAR must not return")
+        exports = (ROOT/"libs/rapidocr/src/main/cpp/RapidOcr.map").read_text(encoding="utf-8")
+        self.assertIn("Java_*;", exports)
+        self.assertIn("local:", exports)
 
 
     def test_fixed_android_upgrade_offset(self):

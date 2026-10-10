@@ -6,6 +6,7 @@
  */
 
 import groovy.json.JsonSlurper
+import java.net.URI
 import java.security.MessageDigest
 
 plugins {
@@ -29,11 +30,13 @@ val versionMap = mapOf(
     "CMAKE" to props["RAPID_OCR/CMAKE"],
     "ONNX" to props["RAPID_OCR/ONNX"],
     "ONNX_RUNTIME" to props["RAPID_OCR/ONNX_RUNTIME"],
+    "OPENCV" to props["RAPID_OCR/OPENCV"],
 )
 
 val nameMap = mapOf(
     "PROJECT" to extensions.extraProperties["projectName"] as String,
     "ONNX" to "Onnx",
+    "OPENCV" to "OpenCV",
     "ONNX_RUNTIME" to "Onnx Runtime",
     "NDK" to "NDK",
     "CMAKE" to "Cmake",
@@ -53,7 +56,7 @@ val libsToDeploy = listOf(
 utils.configureLibraryLifecycleHooks(
     project,
     nameMap["PROJECT"] as String,
-    listOf("ONNX", "ONNX_RUNTIME", "NDK", "CMAKE")
+    listOf("ONNX", "ONNX_RUNTIME", "OPENCV", "NDK", "CMAKE")
         .map { "${nameMap[it] ?: it}: ${versionMap[it]}" },
     libsToDeploy,
     "isCleanupRapidOcr",
@@ -75,16 +78,98 @@ val extractOnnxRuntimeNative by tasks.registering(Sync::class) {
     }
     into(onnxRuntimeNativeDirectory)
 }
-val openCvNative by configurations.creating {
-    isCanBeConsumed = false
-    isCanBeResolved = true
-    isTransitive = false
+
+val rapidOcrAbis = listOf("armeabi-v7a", "arm64-v8a", "x86_64", "x86")
+
+fun File.sha256String(): String {
+    val digest = MessageDigest.getInstance("SHA-256")
+    inputStream().use { input ->
+        val buffer = ByteArray(1 shl 16)
+        while (true) {
+            val read = input.read(buffer)
+            if (read < 0) break
+            digest.update(buffer, 0, read)
+        }
+    }
+    return digest.digest().joinToString("") { "%02x".format(it.toInt() and 0xff) }
 }
-dependencies { openCvNative(files(rootProject.file("libs/opencv-native-4.8.0.aar"))) }
-val openCvNativeDirectory = layout.buildDirectory.dir("opencv-native")
-val extractOpenCvNative by tasks.registering(Sync::class) {
-    from({ zipTree(openCvNative.singleFile) }) { include("headers/**", "jni/**") }
-    into(openCvNativeDirectory)
+
+// Private OpenCV: libRapidOcr.so statically links the core and imgproc libraries of the official
+// OpenCV Android SDK. The record pins the release archive and every static library per ABI;
+// tools/opencv/opencv_sdk_provenance.py regenerates it for an upgrade.
+val openCvVersion = versionMap["OPENCV"] as String
+val openCvSdkProvenanceFile = rootProject.file("libs/opencv-android-sdk-$openCvVersion.provenance.json")
+
+@Suppress("UNCHECKED_CAST")
+val openCvSdkProvenance = JsonSlurper().parse(openCvSdkProvenanceFile) as Map<String, Any?>
+
+@Suppress("UNCHECKED_CAST")
+val openCvSdkUpstream = openCvSdkProvenance["upstream"] as Map<String, Any?>
+
+@Suppress("UNCHECKED_CAST")
+val openCvSdkStaticLibraries = openCvSdkProvenance["staticLibraries"] as Map<String, Map<String, String>>
+require(openCvSdkProvenance["opencvVersion"] == openCvVersion) {
+    "${openCvSdkProvenanceFile.name} does not describe OpenCV $openCvVersion"
+}
+require(rapidOcrAbis.all(openCvSdkStaticLibraries::containsKey)) {
+    "${openCvSdkProvenanceFile.name} must record the static libraries of every ABI: $rapidOcrAbis"
+}
+val openCvSdkArchive = layout.projectDirectory.file("cache/opencv-$openCvVersion-android-sdk.zip").asFile
+val openCvSdkDirectory = layout.buildDirectory.dir("opencv-android-sdk-$openCvVersion")
+
+val downloadOpenCvSdk by tasks.registering {
+    group = "rapidocr"
+    description = "Downloads and verifies the official OpenCV $openCvVersion Android SDK."
+    inputs.file(openCvSdkProvenanceFile)
+    outputs.file(openCvSdkArchive)
+    doLast {
+        val expected = openCvSdkUpstream["archiveSha256"] as String
+        if (!openCvSdkArchive.isFile || !openCvSdkArchive.sha256String().equals(expected, ignoreCase = true)) {
+            val url = openCvSdkUpstream["archive"] as String
+            val partial = File(openCvSdkArchive.path + ".part")
+            openCvSdkArchive.parentFile.mkdirs()
+            logger.lifecycle("Downloading OpenCV $openCvVersion Android SDK: $url")
+            URI(url).toURL().openStream().use { input -> partial.outputStream().use { output -> input.copyTo(output) } }
+            val actual = partial.sha256String()
+            if (!actual.equals(expected, ignoreCase = true)) {
+                partial.delete()
+                throw GradleException("SHA-256 mismatch for $url: expected=$expected actual=$actual")
+            }
+            openCvSdkArchive.delete()
+            check(partial.renameTo(openCvSdkArchive)) { "Unable to move ${partial.path} to ${openCvSdkArchive.path}" }
+        }
+    }
+}
+
+val extractOpenCvSdk by tasks.registering(Sync::class) {
+    group = "rapidocr"
+    description = "Extracts and verifies the static OpenCV $openCvVersion libraries for libRapidOcr.so."
+    dependsOn(downloadOpenCvSdk)
+    inputs.file(openCvSdkProvenanceFile)
+    from({ zipTree(openCvSdkArchive) }) {
+        include(
+            "OpenCV-android-sdk/sdk/native/jni/**",
+            "OpenCV-android-sdk/sdk/native/staticlibs/**",
+            "OpenCV-android-sdk/sdk/native/3rdparty/**",
+            // Only for the SDK's CMake export check; libRapidOcr.so never links or ships it.
+            "OpenCV-android-sdk/sdk/native/libs/**",
+        )
+        // Keep sdk/native: the SDK's CMake exports locate libraries relative to that layout.
+        eachFile { relativePath = RelativePath(true, *relativePath.segments.drop(1).toTypedArray()) }
+        includeEmptyDirs = false
+    }
+    into(openCvSdkDirectory)
+    doLast {
+        val nativeDir = openCvSdkDirectory.get().dir("sdk/native").asFile
+        rapidOcrAbis.forEach { abi ->
+            openCvSdkStaticLibraries.getValue(abi).forEach { (relative, expected) ->
+                val actual = nativeDir.resolve(relative).takeIf(File::isFile)?.sha256String()
+                if (!expected.equals(actual, ignoreCase = true)) {
+                    throw GradleException("OpenCV static library mismatch for $abi/$relative: expected=$expected actual=$actual")
+                }
+            }
+        }
+    }
 }
 
 // Provenance records pin the exact ONNX Runtime AAR and model assets validated on 4 KB and 16 KB devices.
@@ -163,7 +248,7 @@ extractOnnxRuntimeNative.configure { dependsOn(verifyThirdPartyProvenance) }
 
 tasks.configureEach {
     if (name == "preBuild" || name.startsWith("configureCMake") || name.startsWith("buildCMake")) {
-        dependsOn(verifyThirdPartyProvenance, extractOnnxRuntimeNative, extractOpenCvNative)
+        dependsOn(verifyThirdPartyProvenance, extractOnnxRuntimeNative, extractOpenCvSdk)
     }
 }
 
@@ -183,10 +268,10 @@ android {
 
         externalNativeBuild {
             cmake {
-                arguments += "-DOPENCV_NATIVE_DIR=${openCvNativeDirectory.get().asFile.invariantSeparatorsPath}"
+                arguments += "-DOPENCV_SDK_NATIVE_DIR=${openCvSdkDirectory.get().dir("sdk/native").asFile.invariantSeparatorsPath}"
                 arguments += "-DONNXRUNTIME_NATIVE_DIR=${onnxRuntimeNativeDirectory.get().asFile.invariantSeparatorsPath}"
                 arguments += "-DANDROID_STL=c++_shared"
-                abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64", "x86")
+                abiFilters += rapidOcrAbis
             }
         }
     }
