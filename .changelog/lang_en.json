@@ -7,6 +7,9 @@
   "$data": {
     "v1.0.6": {
       "released_date": "2026/10/05",
+      "fix": [
+        "APK assets included an empty model deployment marker file"
+      ],
       "improvement": [
         "Plugin Center icons use the sizes, positions, light and dark artwork, and circular backgrounds adjusted in Icon Studio, retaining reproducible sources and parameters",
         "Android App info icons share Icon Studio artwork and light/dark backgrounds while preserving transparent Plugin Center artwork and existing launcher choices",

@@ -61,8 +61,11 @@ class RepositoryContractTest(unittest.TestCase):
     def test_icon_and_public_build_platform(self):
         self.assertTrue((ROOT/"app/src/main/res/mipmap/ic_launcher.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"))
         settings = (ROOT/"settings.gradle.kts").read_text(encoding="utf-8")
-        for plugin in ["autojs6-platform-versions", "autojs6-native-alignment"]:
-            self.assertIn(f'id("io.github.supermonster003.{plugin}") version "1.9.0"', settings)
+        # Any published release is acceptable; both shared plugins must use the same explicit version.
+        versions = {plugin: re.search(rf'id\("io\.github\.supermonster003\.{plugin}"\) version "(\d+\.\d+\.\d+)"', settings)
+                    for plugin in ["autojs6-platform-versions", "autojs6-native-alignment"]}
+        self.assertTrue(all(versions.values()), versions)
+        self.assertEqual(1, len({match.group(1) for match in versions.values()}), versions)
         self.assertNotIn("autojs.buildPlugins.includeBuild", settings)
         self.assertNotIn("mavenLocal", settings)
         name = re.search(r'rootProject.name\s*=\s*"([^"]+)"', settings).group(1)
@@ -116,6 +119,10 @@ class RepositoryContractTest(unittest.TestCase):
         opencv = json.loads((ROOT/"libs/opencv-native-4.8.0.provenance.json").read_text(encoding="utf-8"))
         aar = ROOT/"libs/opencv-native-4.8.0.aar"
         self.assertEqual(opencv["sha256"], hashlib.sha256(aar.read_bytes()).hexdigest())
+        self.assertRegex(opencv["date"], r"^\d{4}-\d{2}-\d{2}$")
+        donor_ndk = tuple(int(part) for part in opencv["donorBuild"]["androidNdkVersion"].split(".")[:2])
+        self.assertGreaterEqual(donor_ndk, (28, 2), "the OpenCV donor must come from the r28.2 rebuild")
+        self.assertGreaterEqual(opencv["donorBuild"]["elfLoadSegmentAlignmentBytes"], 16384)
         with zipfile.ZipFile(aar) as archive:
             libraries = {name for name in archive.namelist() if name.startswith("jni/") and name.endswith(".so")}
         self.assertEqual({f"jni/{abi}/libopencv_java4.so" for abi in abis}, libraries)

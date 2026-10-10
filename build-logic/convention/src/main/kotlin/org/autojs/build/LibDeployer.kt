@@ -48,8 +48,37 @@ class LibDeployer(
         cacheFile = project.file(File(cacheRootFile, "$cacheFileName.$cacheFileExtensionName"))
     }
 
-    private fun getSkipFile(): File = project.file(File(destFile, "$cacheFileName.skip"))
-    private fun getTempOutFile(): File = project.file(File(destFile, "temp-extracted"))
+    // Deployment state lives in the ignored cache directory, never in the destination, which may be an
+    // Android source set: a marker under src/main/assets would be packaged into every APK.
+    // zh-CN: 部署状态保存在已忽略的缓存目录, 而非目标目录. 目标目录可能是 Android 源集,
+    // zh-CN: 标记文件若位于 src/main/assets 下会被打包进每个 APK.
+    private fun getDestinationKey(): String =
+        generateShortMd5String(destFile.relativeTo(project.projectDir).invariantSeparatorsPath).lowercase()
+
+    private fun getSkipFile(): File = File(cacheRootFile, "$cacheFileName-${getDestinationKey()}.skip")
+    private fun getTempOutFile(): File = File(cacheRootFile, "$cacheFileName-${getDestinationKey()}.temp-extracted")
+
+    // Locations used before the state moved to the cache directory.
+    // zh-CN: 部署状态迁入缓存目录之前使用的位置.
+    private fun getLegacySkipFile(): File = File(destFile, "$cacheFileName.skip")
+    private fun getLegacyTempOutFile(): File = File(destFile, "temp-extracted")
+
+    private fun migrateLegacyDeploymentState() {
+        val legacySkip = getLegacySkipFile()
+        if (legacySkip.exists()) {
+            val skip = getSkipFile()
+            if (!skip.exists()) {
+                skip.parentFile.mkdirs()
+                skip.createNewFile()
+            }
+            project.delete(legacySkip)
+            println("Moved deployment marker \"${legacySkip.name}\" from [ $destFile ] to [ ${skip.parentFile} ]")
+        }
+        val legacyTemp = getLegacyTempOutFile()
+        if (legacyTemp.exists()) {
+            project.delete(legacyTemp)
+        }
+    }
 
     fun setSourceDir(sourceDir: String): LibDeployer {
         this.sourceDir = sourceDir
@@ -70,6 +99,7 @@ class LibDeployer(
     }
 
     fun deploy() {
+        migrateLegacyDeploymentState()
         val tempOutFile = getTempOutFile()
         if (tempOutFile.exists()) {
             project.delete(tempOutFile)
@@ -104,6 +134,8 @@ class LibDeployer(
     fun clean() {
         project.delete(getSkipFile())
         project.delete(getTempOutFile())
+        project.delete(getLegacySkipFile())
+        project.delete(getLegacyTempOutFile())
         deleteDestAccordingToSrc()
         deleteCacheAccordingToMd5()
     }

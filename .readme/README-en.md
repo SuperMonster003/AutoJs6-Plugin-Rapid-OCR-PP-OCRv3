@@ -117,6 +117,7 @@ ocr.rapid()
 
 ###### 2026/10/05
 
+* `Fix` APK assets included an empty model deployment marker file
 * `Improvement` Plugin Center icons use the sizes, positions, light and dark artwork, and circular backgrounds adjusted in Icon Studio, retaining reproducible sources and parameters
 * `Improvement` Android App info icons share Icon Studio artwork and light/dark backgrounds while preserving transparent Plugin Center artwork and existing launcher choices
 * `Improvement` The package manifest declares the supported ABIs (`org.autojs.plugin.contract.SUPPORTED_ABIS`) for the AutoJs6 host and the official plugin index, using shared build plugins 1.9.0

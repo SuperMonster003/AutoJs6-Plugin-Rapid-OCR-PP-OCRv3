@@ -1,10 +1,17 @@
 {
   "schemaVersion": 1,
-  "date": "2026-09-11",
+  "date": "2026-09-12",
   "opencvVersion": "4.8.0",
   "sha256": "75f9c45d1c8467128c061e15042b482c57f05c7ebfca8206b4d417faacb609b4",
   "donorSha256": "f760265bbc0bae75f2f906088fee3447eb32d9bc2b4d7ad8fd246923ddc26dd6",
   "donorProvenance": "AutoJs6-Plugin-OpenCV/libs/opencv-native-4.8.0.provenance.json",
+  "donorBuild": {
+    "androidNdkRelease": "r28c",
+    "androidNdkVersion": "28.2.13676358",
+    "compilerIdent": "Android (13624864, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)",
+    "stl": "c++_shared",
+    "elfLoadSegmentAlignmentBytes": 16384
+  },
   "headersUrl": "https://github.com/opencv/opencv/releases/download/4.8.0/opencv-4.8.0-android-sdk.zip",
   "threading": "TBB; no statically linked OpenMP in RapidOcr",
   "entries": {

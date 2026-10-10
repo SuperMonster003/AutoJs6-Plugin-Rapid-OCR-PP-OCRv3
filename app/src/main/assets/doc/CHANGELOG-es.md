@@ -8,6 +8,7 @@
 
 ###### 2026/10/05
 
+* `Corrección` Los assets del APK incluían un archivo marcador de despliegue de modelos vacío
 * `Mejora` Los iconos del centro de plugins usan los tamaños, posiciones, imágenes claras y oscuras y fondos circulares ajustados en Icon Studio, conservando fuentes y parámetros reproducibles
 * `Mejora` Los iconos de información de la aplicación de Android comparten las imágenes y los fondos claros y oscuros de Icon Studio, conservando las imágenes transparentes del centro de plugins y las opciones del lanzador
 * `Mejora` El manifiesto del paquete declara las ABI compatibles (`org.autojs.plugin.contract.SUPPORTED_ABIS`) para el host de AutoJs6 y el índice oficial de complementos, mediante los plugins de compilación compartidos 1.9.0

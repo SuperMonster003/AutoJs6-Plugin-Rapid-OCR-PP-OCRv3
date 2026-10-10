@@ -140,6 +140,13 @@ val verifyThirdPartyProvenance by tasks.registering {
         }
         val assets = models["assets"] as List<*>
         check(assets.isNotEmpty()) { "models.provenance.json lists no assets" }
+        // Everything in the directory is packaged into APK assets, so unrecorded files are rejected.
+        // zh-CN: 目录中的全部文件都会打包进 APK assets, 因此拒绝未记录的文件.
+        val recorded = assets.map { (it as Map<*, *>)["file"] as String }.toSet()
+        val present = modelsDirectory.asFile.listFiles()?.map { it.name }?.toSet().orEmpty()
+        check(present == recorded) {
+            "Model assets differ from models.provenance.json: unexpected=${(present - recorded).sorted()} missing=${(recorded - present).sorted()}"
+        }
         assets.forEach { entry ->
             val asset = entry as Map<*, *>
             val name = asset["file"] as String
