@@ -136,8 +136,8 @@ ocr.rapid()
 
 ###### 2026/09/13
 
-* `修复` 识别结果包含大量文本块时, JNI 局部引用持续累积, 可能导致 Android 7.x 引用表溢出的问题 _[`issue #575`](http://issues.autojs6.com/575)_
-* `修复` 初始化字符串转换遗留原生缓冲区和 JNI 临时引用, 以及空字符串处理异常的问题 _[`issue #575`](http://issues.autojs6.com/575)_
+* `修复` 识别结果包含大量文本块时, JNI 局部引用持续累积, 可能导致 Android 7.x 引用表溢出的问题 _[`issue #575`](https://github.com/SuperMonster003/AutoJs6/issues/575)_
+* `修复` 初始化字符串转换遗留原生缓冲区和 JNI 临时引用, 以及空字符串处理异常的问题 _[`issue #575`](https://github.com/SuperMonster003/AutoJs6/issues/575)_
 * `修复` 插件中心显示的版本及 ABI 信息与实际安装包不一致的问题
 * `修复` 编码图像的文件描述符及管道输入兼容性问题 (文件大小上限为 64 MiB)
 * `修复` 版本日期受构建环境语言影响, 未统一使用英文格式的问题
@@ -190,7 +190,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- AutoJs6 OCR 文档: https://docs.autojs6.com/#/ocr
+- AutoJs6 OCR 文档: https://supermonster003.github.io/AutoJs6-Documentation/#/ocr
 - Rapid OCR 官方项目: https://github.com/RapidAI/RapidOCR
 - RapidOcrOnnx 官方项目: https://github.com/RapidAI/RapidOcrOnnx
 - OpenCV 官方项目: https://github.com/opencv/opencv

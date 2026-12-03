@@ -136,8 +136,8 @@ ocr.rapid()
 
 ###### 2026/09/13
 
-* `إصلاح` تراكم مراجع JNI المحلية عند تحويل عدد كبير من الكتل النصية, مما قد يؤدي إلى تجاوز سعة جدول المراجع على Android 7.x _[`issue #575`](http://issues.autojs6.com/575)_
-* `إصلاح` بقاء المخازن المؤقتة الأصلية ومراجع JNI المؤقتة عند تحويل السلاسل أثناء التهيئة, ومعالجة غير صحيحة للسلاسل الفارغة _[`issue #575`](http://issues.autojs6.com/575)_
+* `إصلاح` تراكم مراجع JNI المحلية عند تحويل عدد كبير من الكتل النصية, مما قد يؤدي إلى تجاوز سعة جدول المراجع على Android 7.x _[`issue #575`](https://github.com/SuperMonster003/AutoJs6/issues/575)_
+* `إصلاح` بقاء المخازن المؤقتة الأصلية ومراجع JNI المؤقتة عند تحويل السلاسل أثناء التهيئة, ومعالجة غير صحيحة للسلاسل الفارغة _[`issue #575`](https://github.com/SuperMonster003/AutoJs6/issues/575)_
 * `إصلاح` تطابق معلومات الإصدار وواجهات ABI في مركز الإضافات مع حزمة الإضافة المثبتة
 * `إصلاح` يقتصر حجم الصورة المشفرة على 64 MiB مع دعم واصفات الملفات والأنابيب
 * `إصلاح` تستخدم تواريخ الإصدارات تنسيقا إنجليزيا موحدا
@@ -190,7 +190,7 @@ app/src/main/res/raw-*/plugin_instruction.md
 
 ******
 
-- وثائق AutoJs6 OCR: https://docs.autojs6.com/#/ocr
+- وثائق AutoJs6 OCR: https://supermonster003.github.io/AutoJs6-Documentation/#/ocr
 - مشروع Rapid OCR الرسمي: https://github.com/RapidAI/RapidOCR
 - مشروع RapidOcrOnnx الرسمي: https://github.com/RapidAI/RapidOcrOnnx
 - مشروع OpenCV: https://github.com/opencv/opencv
